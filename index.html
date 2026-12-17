@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Abed Alrahman Badriah — Computer Science Student (B.Sc.) specializing in C, C++, OOP, Dear ImGui desktop tooling, and software development." />
+  <meta name="theme-color" content="#F4F1EA" id="meta-theme-color" />
+  <title>Abed Alrahman Badriah — C / C++ &amp; Software Development</title>
+
+  <!-- Inline crisp SVG favicon matching the architectural monogram -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23165E4D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23FAF8F3'%3EAB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Typography: Space Grotesk, IBM Plex Sans, IBM Plex Sans Arabic, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('abed_portfolio_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#14171A' : '#F4F1EA');
+        var savedLang = localStorage.getItem('abed_portfolio_lang');
+        if (savedLang === 'ar') {
+          document.documentElement.setAttribute('lang', 'ar');
+          document.documentElement.setAttribute('dir', 'rtl');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- Live region for clipboard & state announcements -->
+  <div id="a11y-live-region" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Abed Alrahman Badriah — Home">
+        <span class="brand-mark" aria-hidden="true">[AB]</span>
+        <span class="brand-name" data-i18n="brandName">Abed Badriah</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#projects" class="nav-link" data-nav="projects" data-i18n="navProjects">Projects</a></li>
+          <li><a href="#skills" class="nav-link" data-nav="skills" data-i18n="navSkills">Skills</a></li>
+          <li><a href="#education" class="nav-link" data-nav="education" data-i18n="navEducation">Education</a></li>
+          <li><a href="#contact" class="nav-link" data-nav="contact" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="palette-trigger"
+          class="icon-btn palette-btn"
+          aria-label="Open quick jump menu"
+          data-i18n-aria="openPaletteAria"
+          title="Ctrl+K"
+        >
+          <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="112" cy="112" r="80" />
+            <line x1="168.57" y1="168.57" x2="224" y2="224" />
+          </svg>
+          <span class="kbd-hint" aria-hidden="true">Ctrl+K</span>
+        </button>
+
+        <button
+          type="button"
+          id="lang-toggle"
+          class="pill-btn"
+          aria-label="Switch language to Arabic"
+          data-lang-target="ar"
+        >
+          <span class="lang-label" id="lang-toggle-text">عربي</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Switch to night charcoal theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="128" cy="128" r="56" />
+            <line x1="128" y1="36" x2="128" y2="20" />
+            <line x1="63" y1="63" x2="52" y2="52" />
+            <line x1="36" y1="128" x2="20" y2="128" />
+            <line x1="63" y1="193" x2="52" y2="204" />
+            <line x1="128" y1="220" x2="128" y2="236" />
+            <line x1="193" y1="193" x2="204" y2="204" />
+            <line x1="220" y1="128" x2="236" y2="128" />
+            <line x1="193" y1="63" x2="204" y2="52" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M210.69,158.18A96.78,96.78,0,0,1,192,160,96.08,96.08,0,0,1,96,64a96.78,96.78,0,0,1,1.82-18.69A96.08,96.08,0,1,0,210.69,158.18Z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="icon-btn mobile-only"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="40" y1="128" x2="216" y2="128" />
+            <line x1="40" y1="64" x2="216" y2="64" />
+            <line x1="40" y1="192" x2="216" y2="192" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#projects" class="mobile-nav-link" data-i18n="navProjects">Projects</a></li>
+          <li><a href="#skills" class="mobile-nav-link" data-i18n="navSkills">Skills</a></li>
+          <li><a href="#education" class="mobile-nav-link" data-i18n="navEducation">Education</a></li>
+          <li><a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section: Asymmetric Swiss Technical Grid -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="heroBadge">B.Sc. Computer Science · Class of 2028 · Jerusalem</span>
+            </span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="heroName">Abed Alrahman Badriah</h1>
+          <p class="hero-subtitle" data-i18n="heroRole">
+            Computer Science Student (B.Sc.) — C / C++ &amp; Software Development
+          </p>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            Focused on structured C and C++ engineering: building responsive multithreaded desktop interfaces with Dear ImGui and DirectX 9, clean OOP game engines, and networked systems grounded in solid data structures.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="ctaExploreProjects">Explore Projects &amp; Live Labs</span>
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="128" y1="40" x2="128" y2="216" />
+                <polyline points="56 144 128 216 200 144" />
+              </svg>
+            </a>
+
+            <a href="https://github.com/AbedAlrahmanBadriah" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M119.83,56A52,52,0,0,0,76,32a51.92,51.92,0,0,0-3.49,44.7A49.28,49.28,0,0,0,64,104v8a48,48,0,0,0,48,48h48a48,48,0,0,0,48-48v-8a49.28,49.28,0,0,0-8.51-27.3A51.92,51.92,0,0,0,196,32a52,52,0,0,0-43.83,24Z" />
+                <path d="M104,232V192a32,32,0,0,1,64,0v40" />
+                <path d="M104,208H72a32,32,0,0,1-32-32A32,32,0,0,0,8,144" />
+              </svg>
+              <span>GitHub</span>
+              <svg width="14" height="14" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="216 100 216 40 156 40" />
+                <line x1="144" y1="112" x2="216" y2="40" />
+                <path d="M184,144v64a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8h64" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              class="btn btn-ghost copy-btn"
+              data-copy-value="abedbadriah2002@gmail.com"
+              data-copy-label="Email"
+            >
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="32" y="56" width="192" height="144" rx="8" />
+                <polyline points="224 56 128 144 32 56" />
+              </svg>
+              <span class="copy-text">abedbadriah2002@gmail.com</span>
+              <span class="copy-badge" data-i18n="copyBadge">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Architectural Spec Panel (Interactive Tabbed Profile Manifest) -->
+        <aside class="spec-card" aria-label="Developer Specification Card">
+          <div class="spec-card-header">
+            <span class="mono-tag" dir="ltr">abed_profile.hpp</span>
+            <div class="spec-tabs" role="tablist" aria-label="Profile manifest views">
+              <button type="button" class="spec-tab" role="tab" aria-selected="true" data-spec-tab="summary" data-i18n="tabSummary">Summary</button>
+              <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec-tab="stack" data-i18n="tabStack">Core Stack</button>
+              <button type="button" class="spec-tab" role="tab" aria-selected="false" data-spec-tab="languages" data-i18n="tabSpoken">Spoken</button>
+            </div>
+          </div>
+
+          <div class="spec-panel" id="spec-panel-summary" role="tabpanel">
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt data-i18n="specPrimaryFocusLabel">Primary Focus</dt>
+                <dd class="mono-inline" dir="ltr">C++ / C / OOP / Desktop GUI</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="specCurrentStudyLabel">Current Degree</dt>
+                <dd data-i18n="specCurrentStudyVal">B.Sc. Computer Science (2nd Yr, JMC)</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="specPriorStudyLabel">Prior Foundation</dt>
+                <dd data-i18n="specPriorStudyVal">3 Yrs CS &amp; SE Coursework (JCE)</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="specLocationLabel">Location</dt>
+                <dd data-i18n="specLocationVal">Jerusalem, Israel</dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="specPhoneLabel">Phone</dt>
+                <dd>
+                  <a href="tel:0533056745" class="inline-link mono-inline" dir="ltr">053-3056745</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="spec-panel" id="spec-panel-stack" role="tabpanel" hidden>
+            <div class="spec-code-block" dir="ltr">
+<pre><code><span class="tok-kw">struct</span> <span class="tok-type">EngineerStack</span> {
+  <span class="tok-type">std::vector</span>&lt;<span class="tok-type">str</span>&gt; languages = {<span class="tok-str">"C++"</span>, <span class="tok-str">"C"</span>, <span class="tok-str">"Java"</span>, <span class="tok-str">"JS"</span>};
+  <span class="tok-type">std::vector</span>&lt;<span class="tok-type">str</span>&gt; desktop   = {<span class="tok-str">"Dear ImGui"</span>, <span class="tok-str">"DirectX 9"</span>, <span class="tok-str">"Win32"</span>};
+  <span class="tok-type">std::vector</span>&lt;<span class="tok-type">str</span>&gt; network   = {<span class="tok-str">"cpp-httplib"</span>, <span class="tok-str">"nlohmann/json"</span>, <span class="tok-str">"Sockets"</span>};
+  <span class="tok-type">std::vector</span>&lt;<span class="tok-type">str</span>&gt; tooling   = {<span class="tok-str">"CMake"</span>, <span class="tok-str">"Git"</span>, <span class="tok-str">"CLion"</span>, <span class="tok-str">"Linux"</span>};
+};</code></pre>
+            </div>
+          </div>
+
+          <div class="spec-panel" id="spec-panel-languages" role="tabpanel" hidden>
+            <ul class="spoken-list">
+              <li class="spoken-item">
+                <div>
+                  <strong data-i18n="langArabic">Arabic</strong>
+                  <span class="spoken-note" data-i18n="langArabicLevel">Native</span>
+                </div>
+                <span class="level-tag" data-i18n="badgeNative">Native</span>
+              </li>
+              <li class="spoken-item">
+                <div>
+                  <strong data-i18n="langEnglish">English</strong>
+                  <span class="spoken-note" data-i18n="langProfDetail">Strong reading &amp; technical writing</span>
+                </div>
+                <span class="level-tag" data-i18n="badgePro">Professional</span>
+              </li>
+              <li class="spoken-item">
+                <div>
+                  <strong data-i18n="langHebrew">Hebrew</strong>
+                  <span class="spoken-note" data-i18n="langProfDetail">Strong reading &amp; technical writing</span>
+                </div>
+                <span class="level-tag" data-i18n="badgePro">Professional</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: Software Projects + Interactive Engineering Labs -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-tag" dir="ltr">01 / PROJECTS &amp; LIVE LABS</span>
+            <h2 class="section-title" id="projects-heading" data-i18n="projectsTitle">Software Engineering Projects</h2>
+          </div>
+          <p class="section-desc" data-i18n="projectsDesc">
+            Two complete C++ projects from coursework — each paired with an interactive browser simulation modelling its real thread architecture, STL data structures, or game AI logic.
+          </p>
+        </div>
+
+        <!-- Project 01: WeatherApp -->
+        <article class="project-showcase reveal" id="project-weatherapp">
+          <div class="project-info">
+            <div class="project-meta-row">
+              <span class="project-index mono-tag" dir="ltr">PROJECT 01</span>
+              <span class="project-context" data-i18n="weatherContext">Course Final Project</span>
+            </div>
+
+            <h3 class="project-title">
+              <span>WeatherApp</span>
+              <span class="project-subtitle-dash" data-i18n="weatherSub">— Real-Time Desktop Weather Client</span>
+            </h3>
+
+            <p class="project-summary" data-i18n="weatherSummary">
+              Extended a C++ / Dear ImGui desktop application framework by designing and implementing the custom weather user interface, REST API integration, and application state management.
+            </p>
+
+            <ul class="architecture-points">
+              <li data-i18n="weatherBullet1">
+                Connected the client to the OpenWeatherMap API via <code>cpp-httplib</code> and parsed JSON payloads with <code>nlohmann/json</code>, offloading HTTP requests to background threads (<code>std::thread</code>, <code>std::atomic</code>) so the GUI stays responsive during live fetches.
+              </li>
+              <li data-i18n="weatherBullet2">
+                Built interactive GUI views for city search, live temperature/humidity/wind metrics, and a dynamic favorites list powered by STL algorithms (<code>std::find_if</code>, <code>std::remove_if</code>).
+              </li>
+            </ul>
+
+            <div class="tech-tag-row" dir="ltr">
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">Dear ImGui</span>
+              <span class="tech-tag">DirectX 9</span>
+              <span class="tech-tag">cpp-httplib</span>
+              <span class="tech-tag">nlohmann/json</span>
+              <span class="tech-tag">std::thread</span>
+              <span class="tech-tag">std::atomic</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/AbedAlrahmanBadriah/WeatherApp" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span data-i18n="viewSourceGithub">View Repository on GitHub</span>
+                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="216 100 216 40 156 40" />
+                  <line x1="144" y1="112" x2="216" y2="40" />
+                  <path d="M184,144v64a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8h64" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive WeatherApp ImGui + Thread Simulator -->
+          <div class="lab-frame" aria-label="WeatherApp Interactive Simulation">
+            <div class="lab-topbar" dir="ltr">
+              <div class="lab-window-title">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono-tag">WeatherApp.exe · Dear ImGui + DX9</span>
+              </div>
+              <span class="lab-sim-note" data-i18n="weatherLabNote">Simulated Local Fixture</span>
+            </div>
+
+            <div class="lab-body">
+              <div class="lab-tablist" role="tablist" aria-label="WeatherApp inspection views">
+                <button type="button" class="lab-tab" role="tab" aria-selected="true" data-weather-view="client" data-i18n="weatherTabClient">Desktop Client</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-weather-view="threads" data-i18n="weatherTabThreads">Thread Pipeline</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-weather-view="json" data-i18n="weatherTabJson">JSON Payload</button>
+              </div>
+
+              <!-- View 1: Simulated Desktop Client -->
+              <div class="weather-view" id="weather-view-client">
+                <form id="weather-search-form" class="weather-search-row" novalidate>
+                  <label for="weather-city-input" class="sr-only" data-i18n="weatherSearchLabel">City name</label>
+                  <input
+                    id="weather-city-input"
+                    type="text"
+                    class="lab-input"
+                    placeholder="Search city (e.g. Jerusalem, Haifa, London)"
+                    value="Jerusalem"
+                    autocomplete="off"
+                  />
+                  <button type="submit" class="btn-lab-primary" id="weather-fetch-btn" data-i18n="weatherFetchBtn">Fetch</button>
+                </form>
+
+                <div class="quick-cities" role="group" aria-label="Preset cities">
+                  <button type="button" class="chip-btn is-active" data-city="Jerusalem">Jerusalem</button>
+                  <button type="button" class="chip-btn" data-city="Haifa">Haifa</button>
+                  <button type="button" class="chip-btn" data-city="Tel Aviv">Tel Aviv</button>
+                  <button type="button" class="chip-btn" data-city="London">London</button>
+                  <button type="button" class="chip-btn" data-city="Tokyo">Tokyo</button>
+                </div>
+
+                <!-- Thread State Banner -->
+                <div class="atomic-status-bar" dir="ltr">
+                  <span class="atomic-var">std::atomic&lt;bool&gt; isFetching = <strong id="weather-atomic-state">false</strong></span>
+                  <span class="atomic-stage" id="weather-stage-label">IDLE · UI Frame Ready</span>
+                </div>
+
+                <div class="weather-metrics-card" id="weather-metrics-card">
+                  <div class="weather-city-header">
+                    <div>
+                      <h4 class="weather-city-name" id="weather-display-city">Jerusalem</h4>
+                      <span class="weather-condition" id="weather-display-condition">Clear Sky · Daylight</span>
+                    </div>
+                    <button
+                      type="button"
+                      id="weather-fav-toggle"
+                      class="fav-btn"
+                      aria-pressed="true"
+                      data-city="Jerusalem"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                        <path d="M239.2,97.29a16,16,0,0,0-13.81-11L166,81.17,142.72,25.81a15.95,15.95,0,0,0-29.44,0L90.07,81.17,30.61,86.32a16,16,0,0,0-9.11,28.06L66.61,153.8,53.09,212.34a16,16,0,0,0,23.84,17.34l51-31,51.11,31a16,16,0,0,0,23.84-17.34l-13.51-58.6,45.1-39.36A16,16,0,0,0,239.2,97.29Z" />
+                      </svg>
+                      <span id="weather-fav-btn-text" data-i18n="favoritedLabel">In Favorites</span>
+                    </button>
+                  </div>
+
+                  <div class="weather-stats-grid" dir="ltr">
+                    <div class="weather-stat">
+                      <span class="stat-label">Temp</span>
+                      <span class="stat-value" id="weather-temp">18.4 °C</span>
+                    </div>
+                    <div class="weather-stat">
+                      <span class="stat-label">Humidity</span>
+                      <span class="stat-value" id="weather-humidity">48%</span>
+                    </div>
+                    <div class="weather-stat">
+                      <span class="stat-label">Wind</span>
+                      <span class="stat-value" id="weather-wind">3.6 m/s</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic STL Favorites List -->
+                <div class="favorites-box">
+                  <div class="favorites-header">
+                    <span class="mono-tag" dir="ltr">std::vector&lt;City&gt; favorites</span>
+                    <span class="stl-trace mono-tag" id="weather-stl-trace" dir="ltr">std::find_if -> match("Jerusalem")</span>
+                  </div>
+                  <div class="favorites-chips" id="weather-favorites-list" role="list"></div>
+                </div>
+              </div>
+
+              <!-- View 2: Multithreading Architecture Trace -->
+              <div class="weather-view" id="weather-view-threads" hidden>
+                <div class="pipeline-diagram" dir="ltr">
+                  <div class="pipe-step" data-pipe="ui">
+                    <span class="pipe-badge">Main Thread (DX9 / ImGui)</span>
+                    <p>Renders 60 FPS UI frame without blocking. Reads <code>isFetching.load()</code> and swaps state once ready.</p>
+                  </div>
+                  <div class="pipe-step" data-pipe="worker">
+                    <span class="pipe-badge">Background Worker (std::thread)</span>
+                    <p>Constructs <code>httplib::Client("api.openweathermap.org")</code> GET request off the UI loop.</p>
+                  </div>
+                  <div class="pipe-step" data-pipe="json">
+                    <span class="pipe-badge">Parser (nlohmann::json)</span>
+                    <p>Validates HTTP 200 status, parses <code>main.temp</code>, <code>main.humidity</code>, and <code>wind.speed</code> safely.</p>
+                  </div>
+                  <div class="pipe-step" data-pipe="stl">
+                    <span class="pipe-badge">Favorites (STL Algorithms)</span>
+                    <p>Queries duplicates via <code>std::find_if</code> and removes entries cleanly via <code>std::remove_if</code> + <code>erase</code>.</p>
+                  </div>
+                </div>
+                <button type="button" class="btn-lab-secondary" id="weather-replay-thread" data-i18n="replayThreadBtn">
+                  Simulate Non-Blocking Fetch Cycle
+                </button>
+              </div>
+
+              <!-- View 3: JSON Payload Inspector -->
+              <div class="weather-view" id="weather-view-json" hidden>
+                <div class="json-inspector" dir="ltr">
+                  <pre id="weather-json-code"><code></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02: Digger -->
+        <article class="project-showcase project-showcase--reversed reveal" id="project-digger">
+          <div class="project-info">
+            <div class="project-meta-row">
+              <span class="project-index mono-tag" dir="ltr">PROJECT 02</span>
+              <span class="project-context" data-i18n="diggerContext">Object-Oriented Programming Course Project</span>
+            </div>
+
+            <h3 class="project-title">
+              <span>Digger</span>
+              <span class="project-subtitle-dash" data-i18n="diggerSub">— Turn-Based Console Strategy Game</span>
+            </h3>
+
+            <p class="project-summary" data-i18n="diggerSummary">
+              Architected a multi-class C++ game engine enforcing strict separation of concerns across <code>Controller</code>, <code>Board</code>, <code>Digger</code>, and <code>Guard</code> classes with one-directional dependencies and <code>const</code>-correct board access.
+            </p>
+
+            <ul class="architecture-points">
+              <li data-i18n="diggerBullet1">
+                Implemented level parsing and validation from external configuration files (<code>Board.txt</code>), managing 2D grid state (<code>std::vector&lt;std::vector&lt;char&gt;&gt;</code>), stone allowances, and score/board persistence across life-loss resets.
+              </li>
+              <li data-i18n="diggerBullet2">
+                Engineered a deterministic greedy chase algorithm for enemy AI using Manhattan-distance axis prioritization, paired with a flicker-free console rendering loop using cursor positioning.
+              </li>
+            </ul>
+
+            <div class="tech-tag-row" dir="ltr">
+              <span class="tech-tag">C++</span>
+              <span class="tech-tag">OOP</span>
+              <span class="tech-tag">STL</span>
+              <span class="tech-tag">CMake</span>
+              <span class="tech-tag">Board.txt Parser</span>
+              <span class="tech-tag">Manhattan AI</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/AbedAlrahmanBadriah/oop1_ex02" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span data-i18n="viewSourceGithub">View Repository on GitHub</span>
+                <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="216 100 216 40 156 40" />
+                  <line x1="144" y1="112" x2="216" y2="40" />
+                  <path d="M184,144v64a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8h64" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Playable Digger Engine & AI Simulator -->
+          <div class="lab-frame" aria-label="Digger Game Engine Interactive Simulation">
+            <div class="lab-topbar" dir="ltr">
+              <div class="lab-window-title">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono-tag">digger.exe · Console Engine</span>
+              </div>
+              <span class="lab-sim-note" data-i18n="diggerLabNote">Interactive Engine &amp; AI</span>
+            </div>
+
+            <div class="lab-body">
+              <div class="lab-tablist" role="tablist" aria-label="Digger inspection views">
+                <button type="button" class="lab-tab" role="tab" aria-selected="true" data-digger-view="play" data-i18n="diggerTabPlay">Play Console</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-digger-view="arch" data-i18n="diggerTabArch">OOP Architecture</button>
+                <button type="button" class="lab-tab" role="tab" aria-selected="false" data-digger-view="board" data-i18n="diggerTabBoard">Board.txt</button>
+              </div>
+
+              <!-- View 1: Playable Grid -->
+              <div class="digger-view" id="digger-view-play">
+                <div class="digger-hud" dir="ltr">
+                  <div class="hud-metric"><span>SCORE</span><strong id="digger-score">0</strong></div>
+                  <div class="hud-metric"><span>LIVES</span><strong id="digger-lives">3</strong></div>
+                  <div class="hud-metric"><span>STONES</span><strong id="digger-stones">2</strong></div>
+                  <div class="hud-metric"><span>GEMS</span><strong id="digger-gems">4</strong></div>
+                </div>
+
+                <div class="digger-controls-top">
+                  <div class="level-switcher" role="group" aria-label="Level selection">
+                    <button type="button" class="chip-btn is-active" data-digger-level="0" data-i18n="level1Btn">Level 01</button>
+                    <button type="button" class="chip-btn" data-digger-level="1" data-i18n="level2Btn">Level 02</button>
+                  </div>
+                  <button type="button" class="btn-lab-secondary btn-compact" id="digger-reset-btn" data-i18n="resetBtn">Reset</button>
+                </div>
+
+                <!-- Interactive Grid Container (Arrow/WASD when focused) -->
+                <div
+                  id="digger-grid"
+                  class="digger-grid"
+                  tabindex="0"
+                  dir="ltr"
+                  role="application"
+                  aria-label="Digger interactive board grid. Use arrow keys or WASD to move."
+                ></div>
+
+                <div class="digger-ai-trace" dir="ltr" id="digger-trace" aria-live="polite">
+                  Guard AI: Ready · Manhattan(|dx|, |dy|)
+                </div>
+
+                <div class="digger-bottom-controls">
+                  <div class="dpad" dir="ltr" role="group" aria-label="Movement controls">
+                    <button type="button" class="dpad-btn dpad-up" data-move="up" aria-label="Move up">
+                      <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="48 160 128 80 208 160" />
+                      </svg>
+                    </button>
+                    <button type="button" class="dpad-btn dpad-left" data-move="left" aria-label="Move left">
+                      <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="160 208 80 128 160 48" />
+                      </svg>
+                    </button>
+                    <button type="button" class="dpad-btn dpad-wait" data-move="wait" aria-label="Wait one turn">
+                      <span class="mono-tag">WAIT</span>
+                    </button>
+                    <button type="button" class="dpad-btn dpad-right" data-move="right" aria-label="Move right">
+                      <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="96 48 176 128 96 208" />
+                      </svg>
+                    </button>
+                    <button type="button" class="dpad-btn dpad-down" data-move="down" aria-label="Move down">
+                      <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="208 96 128 176 48 96" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="digger-legend" dir="ltr">
+                    <span><i class="cell-key key-d">D</i> Digger</span>
+                    <span><i class="cell-key key-g">G</i> Guard</span>
+                    <span><i class="cell-key key-gem">*</i> Gem</span>
+                    <span><i class="cell-key key-stone">@</i> Stone</span>
+                    <span><i class="cell-key key-wall">#</i> Wall</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 2: OOP Architecture -->
+              <div class="digger-view" id="digger-view-arch" hidden>
+                <div class="oop-diagram" dir="ltr">
+                  <div class="oop-node oop-controller">
+                    <strong>Controller</strong>
+                    <span>Game loop, input dispatch, life-loss reset &amp; score persistence</span>
+                  </div>
+                  <div class="oop-arrow" aria-hidden="true">↓ owns &amp; coordinates (one-directional)</div>
+                  <div class="oop-node oop-board">
+                    <strong>Board</strong>
+                    <span>Parses <code>Board.txt</code> into <code>vector&lt;vector&lt;char&gt;&gt;</code>; exposes <code>const</code>-correct read API</span>
+                  </div>
+                  <div class="oop-arrow" aria-hidden="true">↓ queried via const Board&amp;</div>
+                  <div class="oop-split">
+                    <div class="oop-node">
+                      <strong>Digger</strong>
+                      <span>Player collision, gem collection, stone allowance decrement</span>
+                    </div>
+                    <div class="oop-node">
+                      <strong>Guard</strong>
+                      <span>Greedy chase via Manhattan <code>|dx|</code> vs <code>|dy|</code> axis priority</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 3: Board.txt Source -->
+              <div class="digger-view" id="digger-view-board" hidden>
+                <div class="json-inspector" dir="ltr">
+                  <pre id="digger-board-txt"><code></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Skills & Evidence Matrix -->
+    <section class="section section-alt" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-tag" dir="ltr">02 / TECHNICAL MATRIX</span>
+            <h2 class="section-title" id="skills-heading" data-i18n="skillsTitle">Technical Skills &amp; Engineering Cross-Reference</h2>
+          </div>
+          <p class="section-desc" data-i18n="skillsDesc">
+            Click any skill tag to inspect exactly where it is applied across projects and university coursework — no arbitrary percentage bars.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Skill category filters">
+          <button type="button" class="filter-pill is-active" aria-pressed="true" data-skill-filter="all" data-i18n="filterAll">All</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-skill-filter="languages" data-i18n="filterLanguages">Languages</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-skill-filter="libraries" data-i18n="filterLibraries">Libraries &amp; APIs</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-skill-filter="concepts" data-i18n="filterConcepts">Core Concepts</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-skill-filter="tools" data-i18n="filterTools">Tools &amp; Build</button>
+        </div>
+
+        <div class="skills-layout">
+          <div class="skills-grid" id="skills-grid"></div>
+
+          <aside class="skill-inspector" id="skill-inspector" aria-live="polite">
+            <div class="inspector-header">
+              <span class="mono-tag" dir="ltr" id="inspector-category">SELECTED SKILL</span>
+              <h3 class="inspector-title" id="inspector-name">C++</h3>
+            </div>
+            <p class="inspector-summary" id="inspector-summary">
+              Primary systems and OOP language used across desktop GUI development and console game engine architecture.
+            </p>
+            <div class="inspector-evidence">
+              <h4 data-i18n="evidenceHeading">Applied In</h4>
+              <ul id="inspector-links"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Academic Foundation & Languages -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-tag" dir="ltr">03 / EDUCATION &amp; FOUNDATION</span>
+            <h2 class="section-title" id="education-heading" data-i18n="educationTitle">Academic Background &amp; Coursework</h2>
+          </div>
+          <p class="section-desc" data-i18n="educationDesc">
+            Filter completed and ongoing university coursework by engineering track.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Coursework track filters">
+          <button type="button" class="filter-pill is-active" aria-pressed="true" data-course-filter="all" data-i18n="courseAll">All Coursework</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-course-filter="systems" data-i18n="courseSystems">Systems &amp; C/C++</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-course-filter="oop" data-i18n="courseOop">OOP &amp; Data Structures</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-course-filter="webnet" data-i18n="courseWebNet">Networks &amp; Web</button>
+          <button type="button" class="filter-pill" aria-pressed="false" data-course-filter="math" data-i18n="courseMath">Mathematics &amp; Logic</button>
+        </div>
+
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <div class="edu-top">
+              <div>
+                <span class="edu-years mono-tag" dir="ltr">2nd Year · Expected 2028</span>
+                <h3 class="edu-school" data-i18n="jmcName">Jerusalem Multidisciplinary College (JMC)</h3>
+                <p class="edu-degree" data-i18n="jmcDegree">B.Sc. in Computer Science (2nd Year)</p>
+              </div>
+              <span class="edu-loc" data-i18n="jerusalemLoc">Jerusalem, Israel</span>
+            </div>
+            <div class="coursework-list" data-institution="jmc"></div>
+          </article>
+
+          <article class="edu-card reveal">
+            <div class="edu-top">
+              <div>
+                <span class="edu-years mono-tag" dir="ltr">3 Years Completed</span>
+                <h3 class="edu-school" data-i18n="jceName">Azrieli College of Engineering (JCE)</h3>
+                <p class="edu-degree" data-i18n="jceDegree">Computer Science &amp; Software Engineering Coursework</p>
+              </div>
+              <span class="edu-loc" data-i18n="jerusalemLoc">Jerusalem, Israel</span>
+            </div>
+            <div class="coursework-list" data-institution="jce"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Contact & Message Composer -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-grid">
+        <div class="contact-info-col">
+          <span class="section-kicker mono-tag" dir="ltr">04 / CONTACT</span>
+          <h2 class="section-title" id="contact-heading" data-i18n="contactTitle">Get in Touch</h2>
+          <p class="contact-lead" data-i18n="contactLead">
+            Open to Computer Science internships, junior C/C++ or software engineering roles, and collaborative technical projects.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-card-meta">
+                <span class="contact-label" data-i18n="emailLabel">Email</span>
+                <a href="mailto:abedbadriah2002@gmail.com" class="contact-val mono-inline" dir="ltr">abedbadriah2002@gmail.com</a>
+              </div>
+              <button type="button" class="btn-chip copy-btn" data-copy-value="abedbadriah2002@gmail.com" data-copy-label="Email">
+                <span data-i18n="copyBadge">Copy</span>
+              </button>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card-meta">
+                <span class="contact-label" data-i18n="phoneLabel">Phone</span>
+                <a href="tel:0533056745" class="contact-val mono-inline" dir="ltr">053-3056745</a>
+              </div>
+              <button type="button" class="btn-chip copy-btn" data-copy-value="053-3056745" data-copy-label="Phone">
+                <span data-i18n="copyBadge">Copy</span>
+              </button>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card-meta">
+                <span class="contact-label">GitHub</span>
+                <a href="https://github.com/AbedAlrahmanBadriah" target="_blank" rel="noopener noreferrer" class="contact-val mono-inline" dir="ltr">github.com/AbedAlrahmanBadriah</a>
+              </div>
+              <a href="https://github.com/AbedAlrahmanBadriah" target="_blank" rel="noopener noreferrer" class="btn-chip" data-i18n="openBadge">Open</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-col">
+          <form id="contact-form" class="composer-card" novalidate>
+            <h3 class="composer-title" data-i18n="composerTitle">Quick Message Draft</h3>
+            <p class="composer-note" data-i18n="composerNote">
+              Validates your message and opens your mail client (or copies the formatted draft) — no external tracking or server dependency.
+            </p>
+
+            <div id="form-error-summary" class="form-error-summary" role="alert" tabindex="-1" hidden>
+              <strong data-i18n="errorSummaryTitle">Please check the fields below:</strong>
+              <ul id="form-error-list"></ul>
+            </div>
+
+            <div class="form-field">
+              <label for="sender-name" class="field-label">
+                <span data-i18n="fieldName">Your Name</span> <span aria-hidden="true">*</span>
+              </label>
+              <input id="sender-name" name="name" type="text" class="field-input" autocomplete="name" required />
+              <p id="sender-name-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="sender-email" class="field-label">
+                <span data-i18n="fieldEmail">Your Email</span> <span aria-hidden="true">*</span>
+              </label>
+              <input id="sender-email" name="email" type="email" class="field-input" autocomplete="email" required />
+              <p id="sender-email-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="sender-message" class="field-label">
+                <span data-i18n="fieldMessage">Message</span> <span aria-hidden="true">*</span>
+              </label>
+              <textarea id="sender-message" name="message" rows="4" class="field-input field-textarea" required></textarea>
+              <p id="sender-message-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="composer-actions">
+              <button type="submit" class="btn btn-primary" data-i18n="sendMailBtn">Open in Email Client</button>
+              <button type="button" id="copy-draft-btn" class="btn btn-secondary" data-i18n="copyDraftBtn">Copy Draft</button>
+            </div>
+            <p id="form-status-msg" class="form-status-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        <span data-i18n="footerCopy">Abed Alrahman Badriah · Computer Science (B.Sc.) · Jerusalem</span>
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/AbedAlrahmanBadriah" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#top" data-i18n="backToTop">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Command Palette Modal (Ctrl+K) -->
+  <div id="command-palette" class="palette-backdrop" role="dialog" aria-modal="true" aria-labelledby="palette-title" hidden>
+    <div class="palette-dialog">
+      <div class="palette-header">
+        <h2 id="palette-title" class="sr-only" data-i18n="paletteTitle">Quick Navigation</h2>
+        <input
+          id="palette-input"
+          type="text"
+          class="palette-input"
+          placeholder="Type to jump (e.g. WeatherApp, Digger, CMake, Theme, عربي)..."
+          autocomplete="off"
+        />
+        <button type="button" id="palette-close" class="icon-btn" aria-label="Close quick jump menu">
+          <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="200" y1="56" x2="56" y2="200" />
+            <line x1="200" y1="200" x2="56" y2="56" />
+          </svg>
+        </button>
+      </div>
+      <ul id="palette-results" class="palette-results" role="listbox" aria-label="Quick actions"></ul>
+    </div>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/demos.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
