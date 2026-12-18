@@ -1,573 +1,365 @@
-(function (global) {
+/* ==========================================================================
+   window.PORTFOLIO_DATA — v7 Swipeable Carousel Edition
+   Exact v6 design · Clean MSA · Honest Student Copy · 4 Projects
+   ========================================================================== */
+(function (root) {
   'use strict';
 
-  var I18N = {
-    en: {
-      skipLink: 'Skip to main content',
-      brandName: 'Abed Badriah',
-      navProjects: 'Projects',
-      navSkills: 'Skills',
-      navEducation: 'Education',
-      navContact: 'Contact',
-      openPaletteAria: 'Open quick jump menu',
-      heroBadge: 'B.Sc. Computer Science · Class of 2028 · Jerusalem',
-      heroName: 'Abed Alrahman Badriah',
-      heroRole: 'Computer Science Student (B.Sc.) — C / C++ & Software Development',
-      heroLead: 'Focused on structured C and C++ engineering: building responsive multithreaded desktop interfaces with Dear ImGui and DirectX 9, clean OOP game engines, and networked systems grounded in solid data structures.',
-      ctaExploreProjects: 'Explore Projects & Live Labs',
-      copyBadge: 'Copy',
-      copiedBadge: 'Copied',
-      tabSummary: 'Summary',
-      tabStack: 'Core Stack',
-      tabSpoken: 'Spoken',
-      specPrimaryFocusLabel: 'Primary Focus',
-      specCurrentStudyLabel: 'Current Degree',
-      specCurrentStudyVal: 'B.Sc. Computer Science (2nd Yr, JMC)',
-      specPriorStudyLabel: 'Prior Foundation',
-      specPriorStudyVal: '3 Yrs CS & SE Coursework (JCE)',
-      specLocationLabel: 'Location',
-      specLocationVal: 'Jerusalem, Israel',
-      specPhoneLabel: 'Phone',
-      langArabic: 'Arabic',
-      langArabicLevel: 'Native',
-      langEnglish: 'English',
-      langHebrew: 'Hebrew',
-      langProfDetail: 'Strong reading & technical writing',
-      badgeNative: 'Native',
-      badgePro: 'Professional',
-      projectsTitle: 'Software Engineering Projects',
-      projectsDesc: 'Two complete C++ projects from coursework — each paired with an interactive browser simulation modelling its real thread architecture, STL data structures, or game AI logic.',
-      weatherContext: 'Course Final Project',
-      weatherSub: '— Real-Time Desktop Weather Client',
-      weatherSummary: 'Extended a C++ / Dear ImGui desktop application framework by designing and implementing the custom weather user interface, REST API integration, and application state management.',
-      weatherBullet1: 'Connected the client to the OpenWeatherMap API via <code>cpp-httplib</code> and parsed JSON payloads with <code>nlohmann/json</code>, offloading HTTP requests to background threads (<code>std::thread</code>, <code>std::atomic</code>) so the GUI stays responsive during live fetches.',
-      weatherBullet2: 'Built interactive GUI views for city search, live temperature/humidity/wind metrics, and a dynamic favorites list powered by STL algorithms (<code>std::find_if</code>, <code>std::remove_if</code>).',
-      viewSourceGithub: 'View Repository on GitHub',
-      weatherLabNote: 'Simulated Local Fixture',
-      weatherTabClient: 'Desktop Client',
-      weatherTabThreads: 'Thread Pipeline',
-      weatherTabJson: 'JSON Payload',
-      weatherSearchLabel: 'City name',
-      weatherSearchPlaceholder: 'Search city (e.g. Jerusalem, Haifa, London)',
-      weatherFetchBtn: 'Fetch',
-      favoritedLabel: 'In Favorites',
-      addFavoriteLabel: 'Add Favorite',
-      replayThreadBtn: 'Simulate Non-Blocking Fetch Cycle',
-      diggerContext: 'Object-Oriented Programming Course Project',
-      diggerSub: '— Turn-Based Console Strategy Game',
-      diggerSummary: 'Architected a multi-class C++ game engine enforcing strict separation of concerns across <code>Controller</code>, <code>Board</code>, <code>Digger</code>, and <code>Guard</code> classes with one-directional dependencies and <code>const</code>-correct board access.',
-      diggerBullet1: 'Implemented level parsing and validation from external configuration files (<code>Board.txt</code>), managing 2D grid state (<code>std::vector&lt;std::vector&lt;char&gt;&gt;</code>), stone allowances, and score/board persistence across life-loss resets.',
-      diggerBullet2: 'Engineered a deterministic greedy chase algorithm for enemy AI using Manhattan-distance axis prioritization, paired with a flicker-free console rendering loop using cursor positioning.',
-      diggerLabNote: 'Interactive Engine & AI',
-      diggerTabPlay: 'Play Console',
-      diggerTabArch: 'OOP Architecture',
-      diggerTabBoard: 'Board.txt',
-      level1Btn: 'Level 01',
-      level2Btn: 'Level 02',
-      resetBtn: 'Reset',
-      skillsTitle: 'Technical Skills & Engineering Cross-Reference',
-      skillsDesc: 'Click any skill tag to inspect exactly where it is applied across projects and university coursework — no arbitrary percentage bars.',
-      filterAll: 'All',
-      filterLanguages: 'Languages',
-      filterLibraries: 'Libraries & APIs',
-      filterConcepts: 'Core Concepts',
-      filterTools: 'Tools & Build',
-      evidenceHeading: 'Applied In',
-      educationTitle: 'Academic Background & Coursework',
-      educationDesc: 'Filter completed and ongoing university coursework by engineering track.',
-      courseAll: 'All Coursework',
-      courseSystems: 'Systems & C/C++',
-      courseOop: 'OOP & Data Structures',
-      courseWebNet: 'Networks & Web',
-      courseMath: 'Mathematics & Logic',
-      jmcName: 'Jerusalem Multidisciplinary College (JMC)',
-      jmcDegree: 'B.Sc. in Computer Science (2nd Year)',
-      jceName: 'Azrieli College of Engineering (JCE)',
-      jceDegree: 'Computer Science & Software Engineering Coursework',
-      jerusalemLoc: 'Jerusalem, Israel',
-      contactTitle: 'Get in Touch',
-      contactLead: 'Open to Computer Science internships, junior C/C++ or software engineering roles, and collaborative technical projects.',
-      emailLabel: 'Email',
-      phoneLabel: 'Phone',
-      openBadge: 'Open',
-      composerTitle: 'Quick Message Draft',
-      composerNote: 'Validates your message and opens your mail client (or copies the formatted draft) — no external tracking or server dependency.',
-      errorSummaryTitle: 'Please check the fields below:',
-      fieldName: 'Your Name',
-      fieldEmail: 'Your Email',
-      fieldMessage: 'Message',
-      sendMailBtn: 'Open in Email Client',
-      copyDraftBtn: 'Copy Draft',
-      footerCopy: 'Abed Alrahman Badriah · Computer Science (B.Sc.) · Jerusalem',
-      backToTop: 'Back to top',
-      paletteTitle: 'Quick Navigation',
-      palettePlaceholder: 'Type to jump (e.g. WeatherApp, Digger, CMake, Theme, عربي)...',
-      errNameRequired: 'Enter your name.',
-      errEmailInvalid: 'Enter a valid email address.',
-      errMessageRequired: 'Write a short message before sending.',
-      draftCopiedStatus: 'Message draft copied to clipboard.',
-      mailtoOpenedStatus: 'Opening email client with your prepared draft.'
+  root.PORTFOLIO_DATA = {
+    meta: {
+      email: 'abedbadriah2002@gmail.com',
+      phoneDisplay: '053-3056745',
+      phoneHref: 'tel:0533056745',
+      githubUrl: 'https://github.com/AbedAlrahmanBadriah',
+      githubDisplay: 'github.com/AbedAlrahmanBadriah'
     },
-    ar: {
-      skipLink: 'الانتقال إلى المحتوى الرئيسي',
-      brandName: 'عبد الرحمن بدرية',
-      navProjects: 'المشاريع',
-      navSkills: 'المهارات',
-      navEducation: 'التعليم',
-      navContact: 'التواصل',
-      openPaletteAria: 'فتح قائمة الانتقال السريع',
-      heroBadge: 'بكالوريوس علوم الحاسوب · التخرج المتوقع 2028 · القدس',
-      heroName: 'عبد الرحمن بدرية',
-      heroRole: 'طالب علوم حاسوب (B.Sc.) — تطوير برمجيات بلغة C / C++',
-      heroLead: 'أركز على بناء برمجيات منظمة بلغة C و C++: واجهات سطح مكتب تفاعلية متعددة الخيوط باستخدام Dear ImGui و DirectX 9، ومحركات ألعاب قائمة على البرمجة كائنية التوجه، وتطبيقات شبكات مبنية على هياكل بيانات متينة.',
-      ctaExploreProjects: 'استكشاف المشاريع والمختبرات التفاعلية',
-      copyBadge: 'نسخ',
-      copiedBadge: 'تم النسخ',
-      tabSummary: 'ملخص',
-      tabStack: 'التقنيات',
-      tabSpoken: 'اللغات',
-      specPrimaryFocusLabel: 'التخصص الأساسي',
-      specCurrentStudyLabel: 'الدراسة الحالية',
-      specCurrentStudyVal: 'بكالوريوس علوم الحاسوب (السنة الثانية - JMC)',
-      specPriorStudyLabel: 'الدراسة السابقة',
-      specPriorStudyVal: '3 سنوات مساقات علوم حاسوب وهندسة برمجيات (JCE)',
-      specLocationLabel: 'الموقع',
-      specLocationVal: 'القدس',
-      specPhoneLabel: 'الهاتف',
-      langArabic: 'العربية',
-      langArabicLevel: 'اللغة الأم',
-      langEnglish: 'الإنجليزية',
-      langHebrew: 'العبرية',
-      langProfDetail: 'كفاءة مهنية (قراءة وكتابة تقنية قوية)',
-      badgeNative: 'اللغة الأم',
-      badgePro: 'إتقان مهني',
-      projectsTitle: 'مشاريع هندسة البرمجيات',
-      projectsDesc: 'مشروعان متكاملان بلغة C++ — كل مشروع مرفق بمحاكاة تفاعلية حية تشرح آلية الخيوط المتوازية، خوارزميات STL، أو منطق الذكاء الاصطناعي داخل المتصفح.',
-      weatherContext: 'مشروع التخرج للمساق',
-      weatherSub: '— عميل طقس لسطح المكتب بالوقت الفعلي',
-      weatherSummary: 'تطوير وتوسيع تطبيق سطح مكتب بلغة C++ و Dear ImGui عبر تصميم واجهة الطقس، ربط واجهة برمجة التطبيقات REST API، وإدارة حالة التطبيق.',
-      weatherBullet1: 'ربط التطبيق بواجهة OpenWeatherMap عبر <code>cpp-httplib</code> وتحليل استجابات JSON باستخدام <code>nlohmann/json</code>، مع فصل طلبات الشبكة إلى خيوط خلفية (<code>std::thread</code> و <code>std::atomic</code>) للحفاظ على استجابة الواجهة أثناء الجلب.',
-      weatherBullet2: 'بناء واجهات تفاعلية للبحث عن المدن، عرض الحرارة والرطوبة والرياح، وقائمة مفضلة ديناميكية تعتمد على خوارزميات STL مثل <code>std::find_if</code> و <code>std::remove_if</code>.',
-      viewSourceGithub: 'عرض الكود على GitHub',
-      weatherLabNote: 'محاكاة محلية للبيانات',
-      weatherTabClient: 'واجهة التطبيق',
-      weatherTabThreads: 'مسار الخيوط',
-      weatherTabJson: 'بيانات JSON',
-      weatherSearchLabel: 'اسم المدينة',
-      weatherSearchPlaceholder: 'ابحث عن مدينة (مثل Jerusalem, Haifa, London)',
-      weatherFetchBtn: 'جلب',
-      favoritedLabel: 'في المفضلة',
-      addFavoriteLabel: 'إضافة للمفضلة',
-      replayThreadBtn: 'محاكاة دورة الجلب غير المعطِّلة',
-      diggerContext: 'مشروع مساق البرمجة كائنية التوجه (OOP)',
-      diggerSub: '— لعبة استراتيجية عبر سطر الأوامر',
-      diggerSummary: 'تصميم محرك لعبة متعدد الفئات بلغة C++ يفرض فصلاً صارماً للمسؤوليات بين <code>Controller</code> و <code>Board</code> و <code>Digger</code> و <code>Guard</code> باعتمادية أحادية الاتجاه والوصول الآمن عبر <code>const</code>.',
-      diggerBullet1: 'بناء محلل ومُدقق للمراحل من ملفات خارجية (<code>Board.txt</code>)، وإدارة شبكة ثنائية الأبعاد (<code>std::vector&lt;std::vector&lt;char&gt;&gt;</code>) مع حساب عدد الصخور المسموح وحفظ النقاط واللوحة عند فقدان الحياة.',
-      diggerBullet2: 'تطوير خوارزمية مطاردة حتمية للعدو باستخدام أولوية المحاور وفق مسافة مانهاتن، مع حلقة رسم خالية من الوميض عبر التحكم بموضع المؤشر.',
-      diggerLabNote: 'محرك تفاعلي وذكاء اصطناعي',
-      diggerTabPlay: 'تشغيل اللعبة',
-      diggerTabArch: 'هيكلة OOP',
-      diggerTabBoard: 'ملف Board.txt',
-      level1Btn: 'المرحلة 01',
-      level2Btn: 'المرحلة 02',
-      resetBtn: 'إعادة ضبط',
-      skillsTitle: 'المهارات التقنية والمرجع التطبيقي',
-      skillsDesc: 'اضغط على أي مهارة لمعاينة المشاريع والمساقات الجامعية التي استُخدمت فيها عملياً — بدون أشرطة نسب وهمية.',
-      filterAll: 'الكل',
-      filterLanguages: 'اللغات',
-      filterLibraries: 'المكتبات والواجهات',
-      filterConcepts: 'المفاهيم الأساسية',
-      filterTools: 'الأدوات والبناء',
-      evidenceHeading: 'استُخدمت عملياً في',
-      educationTitle: 'الخلفية الأكاديمية والمساقات',
-      educationDesc: 'تصفح المساقات الجامعية المنجزة والحالية حسب المسار الهندسي.',
-      courseAll: 'جميع المساقات',
-      courseSystems: 'الأنظمة و C/C++',
-      courseOop: 'OOP وهياكل البيانات',
-      courseWebNet: 'الشبكات والويب',
-      courseMath: 'الرياضيات والمنطق',
-      jmcName: 'الكلية الأكاديمية متعددة التخصصات في القدس (JMC)',
-      jmcDegree: 'بكالوريوس علوم الحاسوب (السنة الثانية)',
-      jceName: 'كلية عزرائيلي للهندسة (JCE)',
-      jceDegree: 'مساقات علوم الحاسوب وهندسة البرمجيات',
-      jerusalemLoc: 'القدس',
-      contactTitle: 'تواصل معي',
-      contactLead: 'متاح لفرص التدريب العملي في علوم الحاسوب، أو وظائف مطور مبتدئ في C/C++ وتطوير البرمجيات، والمشاريع الهندسية المشتركة.',
-      emailLabel: 'البريد الإلكتروني',
-      phoneLabel: 'الهاتف',
-      openBadge: 'فتح',
-      composerTitle: 'إعداد رسالة سريعة',
-      composerNote: 'يتحقق من الحقول ويفتح برنامج البريد لديك (أو ينسخ المسودة) مباشرةً بدون أي تتبع أو خوادم وسيطة.',
-      errorSummaryTitle: 'يرجى مراجعة الحقول التالية:',
-      fieldName: 'الاسم',
-      fieldEmail: 'البريد الإلكتروني',
-      fieldMessage: 'الرسالة',
-      sendMailBtn: 'فتح في برنامج البريد',
-      copyDraftBtn: 'نسخ نص الرسالة',
-      footerCopy: 'عبد الرحمن بدرية · علوم الحاسوب (B.Sc.) · القدس',
-      backToTop: 'العودة للأعلى',
-      paletteTitle: 'انتقال سريع',
-      palettePlaceholder: 'اكتب للانتقال (مثل WeatherApp, Digger, CMake, Theme)...',
-      errNameRequired: 'يرجى إدخال اسمك.',
-      errEmailInvalid: 'يرجى إدخال بريد إلكتروني صحيح.',
-      errMessageRequired: 'يرجى كتابة رسالة قصيرة قبل الإرسال.',
-      draftCopiedStatus: 'تم نسخ مسودة الرسالة إلى الحافظة.',
-      mailtoOpenedStatus: 'جارٍ فتح برنامج البريد بالرسالة المُعدّة.'
-    }
-  };
 
-  var SKILL_GROUPS = [
-    {
-      id: 'languages',
-      titleEn: 'Languages',
-      titleAr: 'لغات البرمجة',
-      items: [
-        {
-          id: 'cpp',
-          name: 'C++',
-          summaryEn: 'Primary engineering language for multi-class OOP systems, desktop Dear ImGui apps, and STL-driven data pipelines.',
-          summaryAr: 'اللغة الأساسية لبناء الأنظمة الكائنية، تطبيقات سطح المكتب عبر Dear ImGui، ومعالجة البيانات بـ STL.',
-          evidenceEn: ['WeatherApp — Desktop Weather Client (C++ / ImGui)', 'Digger — Multi-class OOP Game Engine', 'JMC — Object-Oriented Programming in C++'],
-          evidenceAr: ['تطبيق WeatherApp — واجهة سطح مكتب متعددة الخيوط', 'لعبة Digger — محرك ألعاب OOP متعدد الفئات', 'كلية JMC — مساق البرمجة كائنية التوجه بلغة C++']
-        },
-        {
-          id: 'c',
-          name: 'C',
-          summaryEn: 'Low-level programming, pointer arithmetic, memory management, and POSIX/network socket applications.',
-          summaryAr: 'البرمجة منخفضة المستوى، إدارة الذاكرة والمؤشرات، وتطبيقات الشبكات والمقابس.',
-          evidenceEn: ['JMC — C Programming & Computer Architecture', 'JCE — Network Applications in C'],
-          evidenceAr: ['كلية JMC — برمجة C ومعمارية الحاسوب', 'كلية JCE — تطبيقات الشبكات بلغة C']
-        },
-        {
-          id: 'java',
-          name: 'Java',
-          summaryEn: 'Object-oriented design principles, polymorphism, interfaces, and advanced OOP modeling.',
-          summaryAr: 'مبادئ البرمجة كائنية التوجه، تعدد الأشكال، والنمذجة المتقدمة.',
-          evidenceEn: ['JCE — Object-Oriented Programming & Advanced OOP in Java'],
-          evidenceAr: ['كلية JCE — البرمجة كائنية التوجه والبرمجة المتقدمة بلغة Java']
-        },
-        {
-          id: 'js',
-          name: 'JavaScript',
-          summaryEn: 'Interactive client-side DOM logic, asynchronous browser workflows, and web fundamentals.',
-          summaryAr: 'تطوير واجهات الويب التفاعلية ومنطق المتصفح.',
-          evidenceEn: ['JCE — Internet Programming (HTML, CSS, JavaScript)'],
-          evidenceAr: ['كلية JCE — برمجة الإنترنت (HTML, CSS, JavaScript)']
-        },
-        {
-          id: 'html5',
-          name: 'HTML5',
-          summaryEn: 'Semantic document architecture and accessible web markup.',
-          summaryAr: 'بناء صفحات الويب الدلالية وفق معايير الوصول.',
-          evidenceEn: ['JCE — Internet Programming (HTML, CSS, JavaScript)'],
-          evidenceAr: ['كلية JCE — برمجة الإنترنت (HTML, CSS, JavaScript)']
-        },
-        {
-          id: 'css3',
-          name: 'CSS3',
-          summaryEn: 'Responsive layout systems, CSS Grid/Flexbox, and token-driven styling.',
-          summaryAr: 'تصميم التخطيطات المتجاوبة وأنظمة الشبكات والأنماط.',
-          evidenceEn: ['JCE — Internet Programming (HTML, CSS, JavaScript)'],
-          evidenceAr: ['كلية JCE — برمجة الإنترنت (HTML, CSS, JavaScript)']
-        }
-      ]
-    },
-    {
-      id: 'libraries',
-      titleEn: 'Libraries & APIs',
-      titleAr: 'المكتبات وواجهات البرمجة',
-      items: [
-        {
-          id: 'stl',
-          name: 'STL (std::vector)',
-          summaryEn: 'Managing 2D grids and dynamic collections with standard algorithms such as std::find_if and std::remove_if.',
-          summaryAr: 'إدارة الشبكات ثنائية الأبعاد والمجموعات الديناميكية مع خوارزميات std::find_if و std::remove_if.',
-          evidenceEn: ['WeatherApp — Dynamic Favorites via std::find_if / std::remove_if', 'Digger — 2D Board grid (std::vector<std::vector<char>>)', 'JCE — Data Structures'],
-          evidenceAr: ['تطبيق WeatherApp — إدارة قائمة المفضلة بخوارزميات STL', 'لعبة Digger — تمثيل اللوحة ثنائية الأبعاد', 'كلية JCE — مساق هياكل البيانات']
-        },
-        {
-          id: 'imgui',
-          name: 'Dear ImGui',
-          summaryEn: 'Immediate-mode C++ GUI design for interactive search views, weather metrics, and responsive desktop state.',
-          summaryAr: 'تصميم واجهات مستخدم فورية بلغة C++ للبحث، عرض المقاييس الحية، وإدارة الحالة.',
-          evidenceEn: ['WeatherApp — Custom Desktop GUI & State Views'],
-          evidenceAr: ['تطبيق WeatherApp — واجهة البحث وعرض الطقس وقائمة المفضلة']
-        },
-        {
-          id: 'dx9',
-          name: 'DirectX 9',
-          summaryEn: 'Graphics backend supporting the C++ / Dear ImGui desktop rendering loop.',
-          summaryAr: 'الواجهة الرسومية المشغّلة لحلقة العرض في تطبيق Dear ImGui.',
-          evidenceEn: ['WeatherApp — Desktop Application Framework & Render Loop'],
-          evidenceAr: ['تطبيق WeatherApp — بيئة العرض الرسومية لتطبيق سطح المكتب']
-        },
-        {
-          id: 'httplib',
-          name: 'cpp-httplib',
-          summaryEn: 'Synchronous HTTP client requests executed safely on worker threads to fetch REST endpoints.',
-          summaryAr: 'تنفيذ طلبات HTTP لجلب البيانات من واجهات REST عبر خيوط خلفية.',
-          evidenceEn: ['WeatherApp — OpenWeatherMap API Integration'],
-          evidenceAr: ['تطبيق WeatherApp — الاتصال بواجهة OpenWeatherMap API']
-        },
-        {
-          id: 'json',
-          name: 'nlohmann/json',
-          summaryEn: 'Parsing and validating structured REST API JSON payloads cleanly in modern C++.',
-          summaryAr: 'تحليل وقراءة بيانات JSON القادمة من واجهات البرمجة بلغة C++.',
-          evidenceEn: ['WeatherApp — Live Weather Payload Parsing'],
-          evidenceAr: ['تطبيق WeatherApp — تحليل بيانات الحرارة والرطوبة والرياح']
-        },
-        {
-          id: 'win32',
-          name: 'Win32 API',
-          summaryEn: 'Windows desktop windowing, console cursor positioning, and native OS integration.',
-          summaryAr: 'التكامل مع نظام ويندوز وإدارة نوافذ ومؤشر سطر الأوامر.',
-          evidenceEn: ['WeatherApp — Windows Desktop Shell', 'Digger — Flicker-Free Console Cursor Positioning'],
-          evidenceAr: ['تطبيق WeatherApp — نافذة التطبيق على ويندوز', 'لعبة Digger — التحكم بمؤشر الطرفية لمنع الوميض']
-        }
-      ]
-    },
-    {
-      id: 'concepts',
-      titleEn: 'Core Concepts',
-      titleAr: 'المفاهيم الهندسية الأساسية',
-      items: [
-        {
-          id: 'oop',
-          name: 'Object-Oriented Design (OOP)',
-          summaryEn: 'Encapsulation, one-directional class dependencies, const-correctness, and clear ownership boundaries.',
-          summaryAr: 'التغليف، الاعتمادية أحادية الاتجاه بين الفئات، واستخدام const بشكل منضبط.',
-          evidenceEn: ['Digger — Controller, Board, Digger & Guard Class Architecture', 'JMC & JCE — OOP in C++ & Advanced OOP in Java'],
-          evidenceAr: ['لعبة Digger — فصل الفئات Controller و Board و Digger و Guard', 'كليتا JMC و JCE — مساقات OOP بلغة C++ و Java']
-        },
-        {
-          id: 'ds',
-          name: 'Data Structures',
-          summaryEn: 'Practical selection of contiguous containers, 2D grids, and algorithmic traversal strategies.',
-          summaryAr: 'اختيار هياكل البيانات المناسبة والمصفوفات ثنائية الأبعاد وخوارزميات البحث.',
-          evidenceEn: ['Digger — 2D Grid State & Manhattan Chase Logic', 'JCE — Data Structures Coursework'],
-          evidenceAr: ['لعبة Digger — حالة الشبكة ثنائية الأبعاد وخوارزمية المطاردة', 'كلية JCE — مساق هياكل البيانات']
-        },
-        {
-          id: 'threads',
-          name: 'Multithreading (std::thread, std::atomic)',
-          summaryEn: 'Offloading blocking network I/O to worker threads while synchronizing state cleanly with atomics.',
-          summaryAr: 'نقل عمليات الشبكة المعطّلة إلى خيوط خلفية ومزامنة الحالة بأمان عبر std::atomic.',
-          evidenceEn: ['WeatherApp — Non-Blocking Live HTTP Fetches'],
-          evidenceAr: ['تطبيق WeatherApp — جلب بيانات الطقس دون تجميد الواجهة']
-        },
-        {
-          id: 'rest',
-          name: 'REST APIs & JSON Parsing',
-          summaryEn: 'Querying external HTTP endpoints, handling responses, and mapping JSON fields into typed structs.',
-          summaryAr: 'استهلاك واجهات REST وتحويل حقول JSON إلى هياكل بيانات منظمة.',
-          evidenceEn: ['WeatherApp — OpenWeatherMap Client'],
-          evidenceAr: ['تطبيق WeatherApp — عميل OpenWeatherMap']
-        },
-        {
-          id: 'sockets',
-          name: 'Network & Socket Programming',
-          summaryEn: 'Protocol fundamentals and socket-level client/server programming in C.',
-          summaryAr: 'أساسيات الشبكات وبرمجة المقابس بلغة C.',
-          evidenceEn: ['JCE — Network Applications in C'],
-          evidenceAr: ['كلية JCE — مساق تطبيقات الشبكات بلغة C']
-        },
-        {
-          id: 'memory',
-          name: 'Memory Management & Pointers',
-          summaryEn: 'Manual pointer discipline, value/reference semantics, and safe resource lifetimes in C and C++.',
-          summaryAr: 'التعامل الدقيق مع المؤشرات وإدارة دورة حياة الذاكرة في C و C++.',
-          evidenceEn: ['JMC — C Programming & C++ OOP', 'Digger — Const-Correct Board References'],
-          evidenceAr: ['كلية JMC — مساق برمجة C و C++', 'لعبة Digger — تمرير المراجع الثابتة للوحة']
-        },
-        {
-          id: 'soc',
-          name: 'Separation of Concerns',
-          summaryEn: 'Dividing UI rendering, business state, parsing, and entity rules into isolated testable modules.',
-          summaryAr: 'فصل العرض الرسومي عن منطق الحالة وتحليل الملفات وقواعد الكائنات.',
-          evidenceEn: ['WeatherApp — UI vs Worker Fetch State', 'Digger — Controller / Board / Entities Split'],
-          evidenceAr: ['تطبيق WeatherApp — فصل واجهة ImGui عن منطق الشبكة', 'لعبة Digger — فصل المحرك عن اللوحة والكائنات']
-        }
-      ]
-    },
-    {
-      id: 'tools',
-      titleEn: 'Tools & Build',
-      titleAr: 'الأدوات وبيئات البناء',
-      items: [
-        {
-          id: 'git',
-          name: 'Git',
-          summaryEn: 'Version control workflows, clean commit history, and iterative feature branching.',
-          summaryAr: 'إدارة الإصدارات وسجل التعديلات وتنظيم الفروع البرمجية.',
-          evidenceEn: ['WeatherApp & Digger Repositories'],
-          evidenceAr: ['مستودعات مشروعي WeatherApp و Digger']
-        },
-        {
-          id: 'github',
-          name: 'GitHub',
-          summaryEn: 'Hosting public coursework repositories and source documentation.',
-          summaryAr: 'استضافة المشاريع البرمجية ومشاركة الشيفرة المصدرية.',
-          evidenceEn: ['github.com/AbedAlrahmanBadriah'],
-          evidenceAr: ['الحساب الرسمي: github.com/AbedAlrahmanBadriah']
-        },
-        {
-          id: 'cmake',
-          name: 'CMake',
-          summaryEn: 'Cross-platform C/C++ project configuration, target definition, and dependency wiring.',
-          summaryAr: 'إعداد مشاريع C و C++ وربط المكتبات وبناء الأهداف التنفيذية.',
-          evidenceEn: ['Digger (oop1_ex02) — CMake Build Setup', 'WeatherApp — Build Configuration'],
-          evidenceAr: ['لعبة Digger — إعداد البناء بـ CMake', 'تطبيق WeatherApp — تهيئة المشروع']
-        },
-        {
-          id: 'vs',
-          name: 'Visual Studio',
-          summaryEn: 'Windows C++ IDE, DirectX 9 / Win32 linking, and step-through native debugging.',
-          summaryAr: 'بيئة تطوير C++ على ويندوز وربط مكتبات DirectX 9 و Win32 والتنقيح.',
-          evidenceEn: ['WeatherApp — Win32 & DirectX 9 Build'],
-          evidenceAr: ['تطبيق WeatherApp — التطوير والبناء على ويندوز']
-        },
-        {
-          id: 'clion',
-          name: 'CLion',
-          summaryEn: 'CMake-native C/C++ development environment for OOP labs and refactoring.',
-          summaryAr: 'بيئة تطوير C/C++ معتمدة على CMake لتنفيذ مشاريع OOP.',
-          evidenceEn: ['Digger (oop1_ex02) — C++ OOP Workflow'],
-          evidenceAr: ['لعبة Digger — بيئة التطوير وإعادة الهيكلة']
-        },
-        {
-          id: 'linux',
-          name: 'Linux / UNIX',
-          summaryEn: 'Shell tooling, compilation pipelines, and UNIX systems programming.',
-          summaryAr: 'بيئة سطر الأوامر وأدوات الترجمة وبرمجة الأنظمة على UNIX/Linux.',
-          evidenceEn: ['JCE — Network Applications in C & Systems Coursework'],
-          evidenceAr: ['كلية JCE — مساقات تطبيقات الشبكات والأنظمة']
-        },
-        {
-          id: 'debug',
-          name: 'Debugging',
-          summaryEn: 'Breakpoints, state inspection, memory/bounds verification, and race-condition checks.',
-          summaryAr: 'تتبع الأخطاء، فحص حدود المصفوفات، والتحقق من تزامن الخيوط.',
-          evidenceEn: ['WeatherApp — Thread State Checks', 'Digger — Board.txt Validation & Reset Logic'],
-          evidenceAr: ['تطبيق WeatherApp — فحص تزامن الخيوط', 'لعبة Digger — التحقق من صحة المراحل وإعادة التهيئة']
-        }
-      ]
-    }
-  ];
-
-  var COURSES = {
-    jmc: [
-      { labelEn: 'Object-Oriented Programming in C++', labelAr: 'البرمجة كائنية التوجه بلغة C++', tracks: ['systems', 'oop'] },
-      { labelEn: 'C Programming', labelAr: 'برمجة لغة C', tracks: ['systems'] },
-      { labelEn: 'Computer Architecture', labelAr: 'معمارية الحاسوب', tracks: ['systems'] },
-      { labelEn: 'Linear Algebra 1 & 2', labelAr: 'الجبر الخطي 1 و 2', tracks: ['math'] },
-      { labelEn: 'Calculus 1', labelAr: 'التفاضل والتكامل 1', tracks: ['math'] },
-      { labelEn: 'Discrete Mathematics', labelAr: 'الرياضيات المتقطعة', tracks: ['math'] }
+    languages: [
+      { code: 'en', label: 'English', dir: 'ltr' },
+      { code: 'ar', label: 'العربية', dir: 'rtl' },
+      { code: 'he', label: 'עברית', dir: 'rtl' }
     ],
-    jce: [
-      { labelEn: 'Data Structures', labelAr: 'هياكل البيانات', tracks: ['oop', 'systems'] },
-      { labelEn: 'OOP & Advanced OOP in Java', labelAr: 'البرمجة كائنية التوجه المتقدمة بلغة Java', tracks: ['oop'] },
-      { labelEn: 'Network Applications in C', labelAr: 'تطبيقات الشبكات بلغة C', tracks: ['systems', 'webnet'] },
-      { labelEn: 'Internet Programming (HTML, CSS, JS)', labelAr: 'برمجة الإنترنت (HTML, CSS, JS)', tracks: ['webnet'] },
-      { labelEn: 'Computer Architecture', labelAr: 'معمارية الحاسوب', tracks: ['systems'] },
-      { labelEn: 'Mathematical Logic', labelAr: 'المنطق الرياضي', tracks: ['math'] },
-      { labelEn: 'Discrete Mathematics 1 & 2', labelAr: 'الرياضيات المتقطعة 1 و 2', tracks: ['math'] },
-      { labelEn: 'Calculus 1 & 2', labelAr: 'التفاضل والتكامل 1 و 2', tracks: ['math'] }
-    ]
-  };
 
-  var WEATHER_FIXTURES = {
-    jerusalem: {
-      city: 'Jerusalem',
-      country: 'IL',
-      temp: 18.4,
-      feelsLike: 17.8,
-      humidity: 48,
-      wind: 3.6,
-      conditionEn: 'Clear Sky · Daylight',
-      conditionAr: 'سماء صافية · نهار معتدل',
-      weatherMain: 'Clear'
-    },
-    haifa: {
-      city: 'Haifa',
-      country: 'IL',
-      temp: 21.2,
-      feelsLike: 21.0,
-      humidity: 64,
-      wind: 4.9,
-      conditionEn: 'Coastal Breeze · Scattered Clouds',
-      conditionAr: 'نسيم بحري · غيوم متفرقة',
-      weatherMain: 'Clouds'
-    },
-    'tel aviv': {
-      city: 'Tel Aviv',
-      country: 'IL',
-      temp: 23.0,
-      feelsLike: 22.9,
-      humidity: 61,
-      wind: 5.2,
-      conditionEn: 'Sunny · Light Sea Wind',
-      conditionAr: 'مشمس · رياح بحرية خفيفة',
-      weatherMain: 'Clear'
-    },
-    london: {
-      city: 'London',
-      country: 'GB',
-      temp: 11.6,
-      feelsLike: 10.2,
-      humidity: 78,
-      wind: 6.1,
-      conditionEn: 'Overcast · Light Mist',
-      conditionAr: 'غائم · ضباب خفيف',
-      weatherMain: 'Clouds'
-    },
-    tokyo: {
-      city: 'Tokyo',
-      country: 'JP',
-      temp: 15.8,
-      feelsLike: 15.1,
-      humidity: 55,
-      wind: 2.9,
-      conditionEn: 'Crisp Evening · Clear',
-      conditionAr: 'مساء لطيف · سماء صافية',
-      weatherMain: 'Clear'
-    }
-  };
+    projects: [
+      {
+        id: 'hekayet-hajar',
+        num: '01',
+        featured: true,
+        posterTheme: 'theme-hackathon',
+        yearTag: '2026 · ITIQ HACKATHON',
+        badge: { en: 'Winner · Team', ar: 'فريق فائز', he: 'צוות זוכה' },
+        title: {
+          en: 'Hekayet Hajar w Zawiya',
+          ar: 'حكاية حجر وزاوية',
+          he: 'סיפור של אבן ופינה'
+        },
+        subtitle: 'JERUSALEM INNOVATES 2026 · TOURISM TRACK',
+        description: {
+          en: 'Mobile-first heritage tourism web app built with a winning team at Jerusalem Innovates 2026 (ITIQ). Connects Old City landmarks with local artisans through interactive stories, audio narration, multimodal AI recognition, and a digital stamp passport.',
+          ar: 'تطبيق ويب سياحي مخصّص للهاتف طوّرناه ضمن فريق فائز في هاكاثون Jerusalem Innovates 2026 (تنظيم ITIQ). يربط معالم البلدة القديمة في القدس بالحرفيين وأصحاب المتاجر المحلية عبر قصص تفاعلية، وسرد صوتي، وتعرّف ذكي بالصور، وجواز أختام رقمي.',
+          he: 'אפליקציית ווב מובייל-פירסט לתיירות מורשת שפיתחנו בצוות זוכה בהאקתון Jerusalem Innovates 2026 (של ITIQ). מחברת את אתרי העיר העתיקה לבעלי מלאכה מקומיים באמצעות סיפורים אינטראקטיביים, קריינות קולית, זיהוי חזותי ב-AI ודרכון חותמות דיגיטלי.'
+        },
+        stack: ['Next.js', 'Leaflet', 'Supabase', 'Gemini API', 'gemini-2.5-flash'],
+        linkUrl: 'https://github.com/Mohammad-Othman-del/HACKATHON_2026',
+        linkLabel: { en: 'Source on GitHub', ar: 'الشيفرة على GitHub', he: 'קוד ב-GitHub' },
+        codePreview: {
+          lang: 'TypeScript · Next.js / Gemini API',
+          note: {
+            en: 'Simplified illustrative flow of landmark recognition and stamp saving.',
+            ar: 'مثال توضيحي مبسّط لتدفّق التعرّف على المعلم وحفظ الختم الرقمي.',
+            he: 'דוגמה מפושטת להמחשת זיהוי אתר ושמירת חותמת דיגיטלית.'
+          },
+          snippet: [
+            '// app/api/recognize/route.ts',
+            'const result = await gemini.generateContent({',
+            '  model: "gemini-2.5-flash",',
+            '  contents: [prompt, { inlineData: { data: imgBase64, mimeType } }]',
+            '});',
+            '',
+            'const { data: landmark } = await supabase',
+            '  .from("landmarks")',
+            '  .select("id, title, story, audio_url, artisan_id")',
+            '  .eq("slug", parsed.slug)',
+            '  .single();',
+            '',
+            'return NextResponse.json({ landmark });'
+          ].join('\n')
+        }
+      },
+      {
+        id: 'digger',
+        num: '02',
+        featured: false,
+        posterTheme: 'theme-cpp-b',
+        yearTag: 'C++ · SFML · OOP',
+        badge: null,
+        title: { en: 'Digger', ar: 'Digger', he: 'Digger' },
+        subtitle: 'COLLABORATIVE C++ / OOP GAME PROJECT',
+        description: {
+          en: 'Collaborative C++ and SFML game project practicing object-oriented design, clean separation between Controller, Board, Digger, and Guard classes, and level parsing from Board.txt.',
+          ar: 'مشروع لعبة جماعي بلغة \u2066C++\u2069 ومكتبة SFML لتطبيق مبادئ البرمجة كائنية التوجّه (OOP)، مع فصل المسؤوليات بين فئات Controller وBoard وDigger وGuard وقراءة المراحل من Board.txt.',
+          he: 'פרויקט משחק משותף ב-\u2066C++\u2069 ו-SFML לתרגול תכנות מונחה עצמים (OOP), עם הפרדה בין המחלקות Controller, Board, Digger ו-Guard וטעינת שלבים מ-Board.txt.'
+        },
+        stack: ['C++', 'SFML', 'OOP', 'CMake', 'Team Repo'],
+        linkUrl: 'https://github.com/iliya5432/Digger',
+        linkLabel: { en: 'Source on GitHub', ar: 'الشيفرة على GitHub', he: 'קוד ב-GitHub' },
+        codePreview: {
+          lang: 'C++ · OOP / Entity Loop',
+          note: {
+            en: 'Simplified illustrative snippet showing board collision and guard chase logic.',
+            ar: 'مثال توضيحي مبسّط يبيّن منطق التحقق من اللوحة ومطاردة الحارس.',
+            he: 'דוגמה מפושטת להמחשת בדיקת לוח ומרדף של שומר.'
+          },
+          snippet: [
+            '// Controller::step() — simplified logic',
+            'Pos next = m_digger.nextPosition(input);',
+            'if (m_board.isWalkable(next)) {',
+            '    m_digger.moveTo(next);',
+            '    if (m_board.collectGemAt(next)) {',
+            '        m_score += GEM_POINTS;',
+            '    }',
+            '}',
+            '',
+            'for (auto& guard : m_guards) {',
+            '    guard.chaseToward(m_digger.position(), m_board);',
+            '    if (guard.collidesWith(m_digger)) handleLifeLost();',
+            '}'
+          ].join('\n')
+        }
+      },
+      {
+        id: 'guess-the-number',
+        num: '03',
+        featured: false,
+        posterTheme: 'theme-cpp-a',
+        yearTag: 'COLLEGE PROJECT',
+        badge: null,
+        title: { en: 'Guess the Number', ar: 'Guess the Number', he: 'Guess the Number' },
+        subtitle: 'COURSEWORK PROJECT',
+        description: {
+          en: 'College coursework project built while practicing core programming logic, user input handling, and clean program flow.',
+          ar: 'مشروع دراسي جامعي أنجزته لتطبيق أساسيات منطق البرمجة، والتعامل مع مدخلات المستخدم، وتنظيم تدفّق البرنامج.',
+          he: 'פרויקט לימודים שנועד לתרגל לוגיקה בסיסית בתכנות, קליטת נתונים מהמשתמש וזרימת תוכנית נקייה.'
+        },
+        stack: ['Coursework', 'Logic', 'Programming'],
+        // Note: Swap in the exact repo slug (e.g. /<repo-name>) when available.
+        linkUrl: 'https://github.com/AbedAlrahmanBadriah',
+        linkLabel: { en: 'GitHub Profile', ar: 'حساب GitHub', he: 'פרופיל GitHub' },
+        codePreview: {
+          lang: 'C++ · Core Loop (Illustrative)',
+          note: {
+            en: 'Representative simplified example of the core guess-checking loop.',
+            ar: 'مثال تمثيلي مبسّط لحلقة التحقق من التخمين.',
+            he: 'דוגמה מייצגת מפושטת ללולאת בדיקת הניחוש.'
+          },
+          snippet: [
+            '// Core guess-checking loop (representative example)',
+            'while (attempts < maxAttempts) {',
+            '    int guess = readValidatedInt(minVal, maxVal);',
+            '    ++attempts;',
+            '',
+            '    if (guess == secret) {',
+            '        printWin(attempts);',
+            '        return true;',
+            '    }',
+            '    printHint(guess < secret ? "Higher" : "Lower");',
+            '}',
+            'printGameOver(secret);'
+          ].join('\n')
+        }
+      },
+      {
+        id: 'markov-chain',
+        num: '04',
+        featured: false,
+        posterTheme: 'theme-cpp-b',
+        yearTag: 'COLLEGE PROJECT',
+        badge: null,
+        title: { en: 'Markov Chain', ar: 'Markov Chain', he: 'Markov Chain' },
+        subtitle: 'COURSEWORK PROJECT',
+        description: {
+          en: 'College coursework project exploring Markov chain modeling and state transitions through structured programming.',
+          ar: 'مشروع دراسي جامعي يتناول تطبيق نموذج سلسلة ماركوف (Markov Chain) والانتقال بين الحالات ضمن إطار برمجي منظّم.',
+          he: 'פרויקט לימודים העוסק ביישום מודל שרשרת מרקוב (Markov Chain) ומעברים בין מצבים בתכנות מובנה.'
+        },
+        stack: ['Coursework', 'Markov Chain', 'Algorithms'],
+        // Note: Swap in the exact repo slug (e.g. /<repo-name>) when available.
+        linkUrl: 'https://github.com/AbedAlrahmanBadriah',
+        linkLabel: { en: 'GitHub Profile', ar: 'حساب GitHub', he: 'פרופיל GitHub' },
+        codePreview: {
+          lang: 'C / C++ · Transition Table (Illustrative)',
+          note: {
+            en: 'Representative simplified example of state-transition lookup.',
+            ar: 'مثال تمثيلي مبسّط لبناء جدول الانتقالات واختيار الحالة التالية.',
+            he: 'דוגמה מייצגת מפושטת לטבלת מעברים ובחירת מצב הבא.'
+          },
+          snippet: [
+            '// Build transition table (representative example)',
+            'for (size_t i = 0; i + 1 < tokens.size(); ++i) {',
+            '    transitions[tokens[i]].push_back(tokens[i + 1]);',
+            '}',
+            '',
+            '// Sample next state from current token',
+            'const auto& nextList = transitions.at(current);',
+            'size_t idx = static_cast<size_t>(rand()) % nextList.size();',
+            'current = nextList[idx];'
+          ].join('\n')
+        }
+      }
+    ],
 
-  var DIGGER_LEVELS = [
-    {
-      name: 'Level 01 · Corridor',
-      stones: 2,
-      rows: [
-        '###########',
-        '#D..@..*..#',
-        '#.##.#.##.#',
-        '#*..@.*..G#',
-        '#.#.###.#.#',
-        '#....*....#',
-        '###########'
+    skillBoxes: [
+      {
+        idx: '01',
+        title: { en: 'Systems & C++', ar: 'الأنظمة ولغة \u2066C++\u2069', he: 'מערכות ו-\u2066C++\u2069' },
+        items: ['C++', 'C', 'OOP', 'STL', 'SFML', 'Win32', 'Sockets', 'Data Structures']
+      },
+      {
+        idx: '02',
+        title: { en: 'Web & AI Stack', ar: 'تطوير الويب والذكاء الاصطناعي', he: 'פיתוח ווב ו-AI' },
+        items: ['Next.js', 'JavaScript', 'HTML5', 'CSS3', 'Leaflet', 'Supabase', 'Gemini API', 'REST APIs']
+      },
+      {
+        idx: '03',
+        title: { en: 'Tools & Workflow', ar: 'الأدوات وسير العمل', he: 'כלים וסביבת עבודה' },
+        items: ['Git', 'GitHub', 'CMake', 'Visual Studio', 'CLion', 'Linux / UNIX', 'Java', 'Debugging']
+      }
+    ],
+
+    courses: {
+      jmc: [
+        { en: 'OOP in C++', ar: 'OOP بلغة \u2066C++\u2069', he: 'OOP ב-\u2066C++\u2069', tracks: ['systems', 'oop'] },
+        { en: 'C Programming', ar: 'البرمجة بلغة C', he: 'תכנות ב-C', tracks: ['systems'] },
+        { en: 'Computer Architecture', ar: 'معمارية الحاسوب', he: 'ארכיטקטורת מחשב', tracks: ['systems'] },
+        { en: 'Linear Algebra 1 & 2', ar: 'الجبر الخطي 1 و2', he: 'אלגברה לינארית 1 ו-2', tracks: ['math'] },
+        { en: 'Calculus 1', ar: 'التفاضل والتكامل 1', he: 'חדו״א 1', tracks: ['math'] },
+        { en: 'Discrete Math', ar: 'الرياضيات المتقطّعة', he: 'מתמטיקה בדידה', tracks: ['math'] }
+      ],
+      jce: [
+        { en: 'Data Structures', ar: 'هياكل البيانات', he: 'מבני נתונים', tracks: ['oop', 'systems'] },
+        { en: 'OOP & Advanced OOP (Java)', ar: 'OOP وOOP متقدّم (Java)', he: 'OOP ו-OOP מתקדם (Java)', tracks: ['oop'] },
+        { en: 'Network Applications in C', ar: 'تطبيقات الشبكات بلغة C', he: 'יישומי רשת ב-C', tracks: ['systems', 'webnet'] },
+        { en: 'Internet Programming', ar: 'برمجة الإنترنت', he: 'תכנות אינטרנט', tracks: ['webnet'] },
+        { en: 'Computer Architecture', ar: 'معمارية الحاسوب', he: 'ארכיטקטורת מחשב', tracks: ['systems'] },
+        { en: 'Mathematical Logic', ar: 'المنطق الرياضي', he: 'לוגיקה מתמטית', tracks: ['math'] },
+        { en: 'Discrete Math 1 & 2', ar: 'الرياضيات المتقطّعة 1 و2', he: 'מתמטיקה בדידה 1 ו-2', tracks: ['math'] },
+        { en: 'Calculus 1 & 2', ar: 'التفاضل والتكامل 1 و2', he: 'חדו״א 1 ו-2', tracks: ['math'] }
       ]
     },
-    {
-      name: 'Level 02 · Diamond Vault',
-      stones: 3,
-      rows: [
-        '###########',
-        '#D.#.*.#*G#',
-        '#..@...@..#',
-        '#.##.#.##.#',
-        '#*...@...*#',
-        '#...*.*...#',
-        '###########'
-      ]
-    }
-  ];
 
-  global.PORTFOLIO_DATA = {
-    i18n: I18N,
-    skillGroups: SKILL_GROUPS,
-    courses: COURSES,
-    weatherFixtures: WEATHER_FIXTURES,
-    diggerLevels: DIGGER_LEVELS
+    i18n: {
+      en: {
+        skipLink: 'Skip to content',
+        brand: 'Abed Badriah',
+        navProjects: 'Projects', navSkills: 'Stack', navJourney: 'Journey', navContact: 'Contact',
+        statusPill: 'Jerusalem · CS Student',
+        heroL1: 'Learning systems,',
+        heroL2: 'building',
+        heroAccent: 'practical code.',
+        heroSub: 'I am Abed Alrahman Badriah — a Computer Science student in Jerusalem learning C/C++ and full-stack web development through coursework, personal projects, and hackathons, aiming to grow and specialize over time.',
+        ctaWork: 'View Projects',
+        ctaContact: 'Get in Touch',
+        hl1T: 'Jerusalem Innovates 2026', hl1S: 'Winning team · Tourism track',
+        hl2T: 'C++ & Full-Stack', hl2S: 'From coursework labs to Next.js',
+        hl3T: 'EN / AR / HE', hl3S: 'CS student · Expected 2028',
+        secWorkTitle: 'Selected Projects',
+        secWorkSub: 'Swipe, drag, or use the arrows to explore each project and view an illustrative code snippet.',
+        tabOverview: 'Overview',
+        tabCode: 'Code Preview',
+        copyCode: 'Copy Code',
+        prevSlide: 'Previous project',
+        nextSlide: 'Next project',
+        secStackTitle: 'Technologies & Tools',
+        secStackSub: 'Languages and tools I am actively learning and using in projects and coursework.',
+        secJourneyTitle: 'Journey & Education',
+        secJourneySub: 'My academic path and key milestones so far.',
+        trackAll: 'All', trackSystems: 'Systems', trackOop: 'OOP', trackWebnet: 'Web & Net', trackMath: 'Math',
+        tlWinTitle: 'Jerusalem Innovates 2026 — Winning Team',
+        tlWinSub: 'Built Hekayet Hajar w Zawiya with a team (ITIQ, Tourism track) using Next.js, Leaflet, Supabase, and Gemini 2.5 Flash.',
+        tlJmcTitle: 'Hadassah Academic College (JMC)',
+        tlJmcSub: 'B.Sc. Computer Science · 2nd Year · Expected 2028',
+        tlJceTitle: 'Azrieli College of Engineering (JCE)',
+        tlJceSub: '3 years of CS & Software Engineering coursework completed',
+        ctaBandTitle: 'Always open to learn and collaborate.',
+        ctaBandSub: 'Looking for CS internships, junior opportunities, or team projects where I can contribute and keep growing.',
+        labelEmail: 'Email', labelPhone: 'Phone', labelGithub: 'GitHub',
+        copy: 'Copy', copied: 'Copied',
+        formName: 'Name', formEmail: 'Email', formMsg: 'Message',
+        formSend: 'Open Email App', formCopy: 'Copy Draft',
+        errTitle: 'Please check:', errName: 'Enter your name.', errEmail: 'Enter a valid email.', errMsg: 'Write a short message.',
+        statusSent: 'Opening your email app…', statusCopied: 'Draft copied to clipboard.',
+        palettePh: 'Jump to section, switch language, or theme…',
+        footerLeft: 'Abed Alrahman Badriah · Jerusalem',
+        backTop: 'Top ↑'
+      },
+      ar: {
+        skipLink: 'انتقل إلى المحتوى',
+        brand: 'عبد الرحمن بدرية',
+        navProjects: 'المشاريع', navSkills: 'التقنيات', navJourney: 'المسار', navContact: 'التواصل',
+        statusPill: 'القدس · طالب علوم حاسوب',
+        heroL1: 'أتعلّم الأنظمة،',
+        heroL2: 'وأبني',
+        heroAccent: 'مشاريع عملية.',
+        heroSub: 'أنا عبد الرحمن بدرية، طالب علوم حاسوب في القدس. أتعلّم تطوير البرمجيات بلغة C و\u2066C++\u2069 وتطبيقات الويب عبر المساقات الجامعية والمشاريع الشخصية والهاكاثونات، وأسعى لتطوير مهاراتي والتخصّص مستقبلاً.',
+        ctaWork: 'تصفّح المشاريع',
+        ctaContact: 'تواصل معي',
+        hl1T: 'Jerusalem Innovates 2026', hl1S: 'فريق فائز · مسار السياحة',
+        hl2T: '\u2066C++\u2069 وFull-Stack', hl2S: 'من مشاريع الدراسة إلى Next.js',
+        hl3T: 'العربية · الإنجليزية · العبرية', hl3S: 'تخرّج متوقع 2028 · القدس',
+        secWorkTitle: 'مشاريع مختارة',
+        secWorkSub: 'اسحب أو استخدم الأسهم للتنقّل بين المشاريع واستعراض مقتطف كود توضيحي لكل مشروع.',
+        tabOverview: 'نظرة عامة',
+        tabCode: 'مقتطف كود',
+        copyCode: 'نسخ الكود',
+        prevSlide: 'المشروع السابق',
+        nextSlide: 'المشروع التالي',
+        secStackTitle: 'التقنيات والأدوات',
+        secStackSub: 'اللغات والأدوات التي أتعلّمها وأستخدمها فعلياً في المشاريع والمساقات.',
+        secJourneyTitle: 'المسار والتعليم',
+        secJourneySub: 'خلفيتي الأكاديمية وأبرز المحطات العملية حتى الآن.',
+        trackAll: 'الكل', trackSystems: 'أنظمة', trackOop: 'OOP', trackWebnet: 'ويب وشبكات', trackMath: 'رياضيات',
+        tlWinTitle: 'Jerusalem Innovates 2026 — فريق فائز',
+        tlWinSub: 'عملت ضمن فريق على تطوير مشروع حكاية حجر وزاوية (تنظيم ITIQ) باستخدام Next.js وLeaflet وSupabase وGemini 2.5 Flash.',
+        tlJmcTitle: 'كلية هداسا الأكاديمية (JMC)',
+        tlJmcSub: 'بكالوريوس علوم الحاسوب · السنة الثانية · التخرّج المتوقع 2028',
+        tlJceTitle: 'كلية عزرائيلي للهندسة (JCE)',
+        tlJceSub: 'ثلاث سنوات مكتملة من مساقات علوم الحاسوب وهندسة البرمجيات',
+        ctaBandTitle: 'منفتح على التعلّم والتعاون.',
+        ctaBandSub: 'أبحث عن فرص تدريب عملي أو وظائف للمبتدئين أو مشاريع جماعية أستطيع المساهمة فيها والتطوّر من خلالها.',
+        labelEmail: 'البريد الإلكتروني', labelPhone: 'الهاتف', labelGithub: 'GitHub',
+        copy: 'نسخ', copied: 'تم النسخ',
+        formName: 'الاسم', formEmail: 'البريد الإلكتروني', formMsg: 'الرسالة',
+        formSend: 'فتح تطبيق البريد', formCopy: 'نسخ المسودة',
+        errTitle: 'يُرجى التحقق من الحقول التالية:', errName: 'يُرجى إدخال الاسم.', errEmail: 'يُرجى إدخال بريد إلكتروني صحيح.', errMsg: 'يُرجى كتابة رسالة قصيرة.',
+        statusSent: 'جارٍ فتح تطبيق البريد…', statusCopied: 'تم نسخ المسودة إلى الحافظة.',
+        palettePh: 'انتقل إلى قسم، أو بدّل اللغة أو المظهر…',
+        footerLeft: 'عبد الرحمن بدرية · القدس',
+        backTop: 'إلى الأعلى ↑'
+      },
+      he: {
+        skipLink: 'דלג לתוכן',
+        brand: 'עבד אלרחמן בדריה',
+        navProjects: 'פרויקטים', navSkills: 'טכנולוגיות', navJourney: 'מסלול', navContact: 'צור קשר',
+        statusPill: 'ירושלים · סטודנט למדעי המחשב',
+        heroL1: 'לומד מערכות,',
+        heroL2: 'ובונה',
+        heroAccent: 'קוד מעשי.',
+        heroSub: 'אני עבד אלרחמן בדריה — סטודנט למדעי המחשב בירושלים. לומד \u2066C/C++\u2069 ופיתוח ווב דרך קורסים, פרויקטים אישיים והאקתונים, ושואף להעמיק ולהתמחות בהמשך.',
+        ctaWork: 'לפרויקטים',
+        ctaContact: 'צור קשר',
+        hl1T: 'Jerusalem Innovates 2026', hl1S: 'צוות זוכה · מסלול תיירות',
+        hl2T: '\u2066C++\u2069 ו-Full-Stack', hl2S: 'מקורסי לימוד ועד Next.js',
+        hl3T: 'ערבית · אנגלית · עברית', hl3S: 'סיום משוער 2028 · ירושלים',
+        secWorkTitle: 'פרויקטים נבחרים',
+        secWorkSub: 'החליקו, גררו או השתמשו בחצים כדי לדפדף בין הפרויקטים ולצפות בדוגמת קוד לכל פרויקט.',
+        tabOverview: 'סקירה',
+        tabCode: 'הצצה לקוד',
+        copyCode: 'העתקת קוד',
+        prevSlide: 'הפרויקט הקודם',
+        nextSlide: 'הפרויקט הבא',
+        secStackTitle: 'כלים וטכנולוגיות',
+        secStackSub: 'השפות והכלים שאני לומד ומשתמש בהם בפועל בפרויקטים ובקורסים.',
+        secJourneyTitle: 'מסלול והשכלה',
+        secJourneySub: 'הרקע האקדמי ואבני הדרך המרכזיות עד כה.',
+        trackAll: 'הכל', trackSystems: 'מערכות', trackOop: 'OOP', trackWebnet: 'ווב ורשתות', trackMath: 'מתמטיקה',
+        tlWinTitle: 'Jerusalem Innovates 2026 — צוות זוכה',
+        tlWinSub: 'פיתחנו בצוות את סיפור של אבן ופינה (ITIQ) עם Next.js, Leaflet, Supabase ו-Gemini 2.5 Flash.',
+        tlJmcTitle: 'המכללה האקדמית הדסה (JMC)',
+        tlJmcSub: 'תואר ראשון במדעי המחשב · שנה ב׳ · סיום משוער 2028',
+        tlJceTitle: 'המכללה האקדמית להנדסה עזריאלי (JCE)',
+        tlJceSub: '3 שנים הושלמו בקורסי מדמ״ח והנדסת תוכנה',
+        ctaBandTitle: 'פתוח ללמידה ושיתופי פעולה.',
+        ctaBandSub: 'מחפש התמחות, משרות התחלתיות או פרויקטים משותפים שבהם אוכל לתרום ולהמשיך להתפתח.',
+        labelEmail: 'אימייל', labelPhone: 'טלפון', labelGithub: 'GitHub',
+        copy: 'העתקה', copied: 'הועתק',
+        formName: 'שם', formEmail: 'אימייל', formMsg: 'הודעה',
+        formSend: 'פתיחה במייל', formCopy: 'העתקת טיוטה',
+        errTitle: 'בדוק את השדות:', errName: 'נא להזין שם.', errEmail: 'נא להזין אימייל תקין.', errMsg: 'נא לכתוב הודעה קצרה.',
+        statusSent: 'פותח את אפליקציית המייל…', statusCopied: 'הטיוטה הועתקה.',
+        palettePh: 'קפיצה למדור, החלפת שפה או ערכת נושא…',
+        footerLeft: 'עבד אלרחמן בדריה · ירושלים',
+        backTop: 'למעלה ↑'
+      }
+    }
   };
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);
