@@ -1070,7 +1070,7 @@ html[dir="rtl"] .carousel-arrow .arrow-icon {
   background: var(--accent);
 }
 
-/* Overview / Code Preview Tabs inside Project Slide */
+/* Overview / Live Demo Tabs inside Project Slide */
 .p-tabs {
   display: inline-flex;
   align-items: center;
@@ -1104,71 +1104,103 @@ html[dir="rtl"] .carousel-arrow .arrow-icon {
   display: none;
 }
 
-.code-card {
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: #0E1014;
-  color: #E8E6DF;
-  overflow: hidden;
-  direction: ltr;
-  text-align: left;
-}
-[data-theme="light"] .code-card {
-  background: #17191E;
-  color: #F2F0EA;
-}
-
-.code-card-head {
+/* Live demos inside project slides — same tokens as the rest of the site */
+.demo {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.52rem 0.85rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
 }
+.demo-hint { margin: 0; font-size: 0.84rem; color: var(--ink-2); line-height: 1.6; }
+.demo-meta {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-3);
+}
+.demo-meta strong { color: var(--ink); }
+.demo-msg { margin: 0; font-size: 0.84rem; font-weight: 600; color: var(--accent); }
+.demo-btn {
+  align-self: flex-start;
+  padding: 0.5rem 1rem; border-radius: 8px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 0.84rem; font-weight: 600;
+  transition: opacity var(--fast);
+}
+.demo-btn:hover { opacity: 0.88; }
+.demo-btn-ghost {
+  background: transparent; color: var(--ink-2);
+  border: 1px solid var(--border-strong);
+}
+.demo-btn-ghost:hover { color: var(--ink); border-color: var(--accent); opacity: 1; }
 
-.code-lang {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: rgba(216, 199, 178, 0.9);
+/* Hekayet passport */
+.demo-places { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+.demo-place {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0.65rem 0.8rem; border-radius: 9px; text-align: start;
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: 0.84rem; font-weight: 500; color: var(--ink);
+  transition: border-color var(--fast);
 }
+.demo-place:hover { border-color: var(--accent); }
+.demo-place.is-stamped { border-color: var(--win-border); background: var(--win-bg); }
+.demo-stamp {
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+  padding: 0.16rem 0.42rem; border-radius: 5px;
+  border: 1px dashed var(--border-strong); color: var(--ink-3); direction: ltr;
+}
+.demo-place.is-stamped .demo-stamp { border-color: var(--win); color: var(--win); }
+.demo-progress { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.demo-progress span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width var(--fast); }
 
-.code-copy-btn {
-  padding: 0.24rem 0.62rem;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: #E8E6DF;
-  transition: all var(--fast);
+/* Digger board */
+.demo-board {
+  display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px;
+  max-width: 340px; width: 100%; margin-inline: auto;
 }
-.code-copy-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.demo-cell {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: 5px; background: var(--surface);
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ink-3);
 }
-.code-copy-btn.is-copied {
-  border-color: var(--win);
-  color: var(--win);
-  background: rgba(95, 211, 151, 0.12);
+.demo-cell.is-wall { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.demo-cell.is-digger { background: var(--accent); color: var(--accent-ink); }
+.demo-cell.is-guard { background: var(--ink); color: var(--bg); }
+.demo-cell.is-gem { color: var(--accent); }
+.demo-pad {
+  display: grid; grid-template-columns: repeat(3, 44px); gap: 5px;
+  justify-content: center;
 }
+.demo-pad button {
+  height: 40px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); font-size: 1rem;
+  transition: border-color var(--fast);
+}
+.demo-pad button:hover { border-color: var(--accent); color: var(--accent); }
 
-.code-pre {
-  margin: 0;
-  padding: 0.95rem 1rem;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.58;
-  color: #ECEAE3;
-  tab-size: 2;
+/* Server / generator log */
+.demo-log {
+  padding: 0.8rem 0.95rem; border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: #0E1014; color: #E8E6DF;
+  font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.7;
+  text-align: left; max-height: 168px; overflow-y: auto;
 }
+[data-theme="light"] .demo-log { background: #17191E; color: #F2F0EA; }
+.demo-log-dim { color: rgba(232, 230, 223, 0.5); }
+.demo-form { display: flex; gap: 0.55rem; }
+.demo-form input {
+  width: 110px; padding: 0.5rem 0.7rem; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); font-family: var(--font-mono); font-size: 0.9rem;
+}
+.demo-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.code-note {
-  margin: 0.55rem 0 0;
-  font-size: 0.78rem;
-  color: var(--ink-3);
+@media (max-width: 520px) {
+  .demo-places { grid-template-columns: 1fr; }
 }
 
 .p-poster-v7 {

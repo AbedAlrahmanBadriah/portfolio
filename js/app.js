@@ -124,6 +124,274 @@
     updateCarouselUI();
   }
 
+  /* ==========================================================================
+     Light live demos — faithful mini-versions of each project's real logic,
+     in the site's own design. No source code is shown to visitors.
+     ========================================================================== */
+  var demoState = {};
+
+  function demoShell(pid, hintKey, bodyHtml) {
+    return '<div class="demo" data-demo="' + esc(pid) + '">' +
+      '<p class="demo-hint">' + esc(t(hintKey)) + '</p>' + bodyHtml + '</div>';
+  }
+
+  /* --- Hekayet Hajar: discover places, collect passport stamps (+10) --- */
+  var HEKAYET_PLACES = [
+    { id: 'glass', name: { en: 'Al-Qandil Glass Workshop', ar: 'ورشة زجاج القنديل', he: 'סדנת הזכוכית אל-קנדיל' } },
+    { id: 'bakery', name: { en: "The Old Ka'ak Oven", ar: 'فرن الكعك القديم', he: 'תנור הכעך הישן' } },
+    { id: 'spices', name: { en: 'Saffron Spice Shop', ar: 'عطارة الزعفران', he: 'חנות התבלינים זעפרן' } },
+    { id: 'damascus', name: { en: 'Damascus Gate', ar: 'باب العامود', he: 'שער שכם' } }
+  ];
+  function hekayetState() {
+    if (!demoState.hekayet) demoState.hekayet = { stamped: {} };
+    return demoState.hekayet;
+  }
+  function renderHekayetDemo() {
+    var st = hekayetState();
+    var count = Object.keys(st.stamped).length;
+    var btns = HEKAYET_PLACES.map(function (pl) {
+      var done = !!st.stamped[pl.id];
+      return '<button type="button" class="demo-place' + (done ? ' is-stamped' : '') + '" data-place="' + pl.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">' +
+        '<span>' + esc(loc(pl.name)) + '</span><span class="demo-stamp" aria-hidden="true">' + (done ? '✓ +10' : 'QR') + '</span></button>';
+    }).join('');
+    return demoShell('hekayet-hajar', 'demoHekayetHint',
+      '<div class="demo-places">' + btns + '</div>' +
+      '<div class="demo-meta"><span><strong>' + (count * 10) + '</strong> ' + esc(t('demoPoints')) + '</span>' +
+      '<span>' + count + ' / ' + HEKAYET_PLACES.length + ' ' + esc(t('demoStamps')) + '</span></div>' +
+      '<div class="demo-progress" aria-hidden="true"><span style="width:' + (count / HEKAYET_PLACES.length * 100) + '%"></span></div>');
+  }
+
+  /* --- Digger: collect gems, guard chases with greedy Manhattan steps --- */
+  var DIGGER_ROWS = [
+    '#########',
+    '#D..#..G#',
+    '#.#...#.#',
+    '#..#....#',
+    '#....#.*#',
+    '#########'
+  ];
+  function diggerInit() {
+    var walls = {}, gems = {}, digger = { x: 1, y: 1 }, guard = { x: 7, y: 1 };
+    DIGGER_ROWS.forEach(function (row, y) {
+      row.split('').forEach(function (ch, x) {
+        if (ch === '#') walls[x + ',' + y] = true;
+        else if (ch === '*') gems[x + ',' + y] = true;
+        else if (ch === 'D') digger = { x: x, y: y };
+        else if (ch === 'G') guard = { x: x, y: y };
+      });
+    });
+    // extra gems on open floor
+    [[3, 1], [5, 3], [1, 4]].forEach(function (g) { gems[g[0] + ',' + g[1]] = true; });
+    return { walls: walls, gems: gems, digger: digger, guard: guard, score: 0, lives: 3, msg: '' };
+  }
+  function diggerState() {
+    if (!demoState.digger) demoState.digger = diggerInit();
+    return demoState.digger;
+  }
+  function renderDiggerDemo() {
+    var st = diggerState();
+    var cells = '';
+    for (var y = 0; y < DIGGER_ROWS.length; y++) {
+      for (var x = 0; x < DIGGER_ROWS[0].length; x++) {
+        var k = x + ',' + y, cls = 'demo-cell', ch = '';
+        if (st.walls[k]) { cls += ' is-wall'; }
+        else if (st.digger.x === x && st.digger.y === y) { cls += ' is-digger'; ch = 'D'; }
+        else if (st.guard.x === x && st.guard.y === y) { cls += ' is-guard'; ch = 'G'; }
+        else if (st.gems[k]) { cls += ' is-gem'; ch = '◆'; }
+        cells += '<span class="' + cls + '">' + ch + '</span>';
+      }
+    }
+    var gemLeft = Object.keys(st.gems).length;
+    return demoShell('digger', 'demoDiggerHint',
+      '<div class="demo-board" dir="ltr" role="img" aria-label="Digger mini board">' + cells + '</div>' +
+      '<div class="demo-meta"><span>' + esc(t('demoScore')) + ' <strong>' + st.score + '</strong></span>' +
+      '<span>' + esc(t('demoLives')) + ' <strong>' + st.lives + '</strong></span>' +
+      '<span>' + esc(t('demoGems')) + ' <strong>' + gemLeft + '</strong></span></div>' +
+      (st.msg ? '<p class="demo-msg">' + esc(st.msg) + '</p>' : '') +
+      '<div class="demo-pad" dir="ltr">' +
+        '<span></span><button type="button" data-move="up" aria-label="Up">↑</button><span></span>' +
+        '<button type="button" data-move="left" aria-label="Left">←</button>' +
+        '<button type="button" data-move="down" aria-label="Down">↓</button>' +
+        '<button type="button" data-move="right" aria-label="Right">→</button>' +
+      '</div>' +
+      '<button type="button" class="demo-btn demo-btn-ghost" data-digger-reset>' + esc(t('demoReset')) + '</button>');
+  }
+  function diggerMove(dir) {
+    var st = diggerState();
+    var d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[dir];
+    if (!d) return;
+    var nx = st.digger.x + d[0], ny = st.digger.y + d[1];
+    if (st.walls[nx + ',' + ny]) return;
+    st.digger = { x: nx, y: ny };
+    st.msg = '';
+    if (st.gems[nx + ',' + ny]) { delete st.gems[nx + ',' + ny]; st.score += 10; }
+    if (!Object.keys(st.gems).length) { st.msg = t('demoDiggerWin'); demoState.digger = diggerInit(); demoState.digger.msg = st.msg; demoState.digger.score = st.score; return; }
+    // guard: greedy step reducing Manhattan distance (as in the game)
+    var options = [[0, -1], [0, 1], [-1, 0], [1, 0]].map(function (o) {
+      var gx = st.guard.x + o[0], gy = st.guard.y + o[1];
+      return { x: gx, y: gy, dist: Math.abs(gx - st.digger.x) + Math.abs(gy - st.digger.y), wall: !!st.walls[gx + ',' + gy] };
+    }).filter(function (o) { return !o.wall; }).sort(function (a, b) { return a.dist - b.dist; });
+    if (options.length) st.guard = { x: options[0].x, y: options[0].y };
+    if (st.guard.x === st.digger.x && st.guard.y === st.digger.y) {
+      st.lives -= 1;
+      if (st.lives <= 0) { var keep = st.score; demoState.digger = diggerInit(); demoState.digger.msg = t('demoDiggerCaught'); demoState.digger.score = keep; }
+      else { st.digger = { x: 1, y: 1 }; st.guard = { x: 7, y: 1 }; st.msg = t('demoDiggerCaught'); }
+    }
+  }
+
+  /* --- Guess the Number: simulated select() server, exact server messages --- */
+  function guessInit() {
+    return {
+      number: Math.floor(Math.random() * 100) + 1,
+      log: ['Welcome to the game, your id is 1', 'Player 2 joined the game', 'Player 3 joined the game'],
+      ranges: { 2: [1, 100], 3: [1, 100] },
+      over: false, busy: false
+    };
+  }
+  function guessState() {
+    if (!demoState.guess) demoState.guess = guessInit();
+    return demoState.guess;
+  }
+  function renderGuessDemo() {
+    var st = guessState();
+    return demoShell('guess-the-number', 'demoGuessHint',
+      '<div class="demo-log" dir="ltr" aria-live="polite">' +
+        st.log.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') + '</div>' +
+      (st.over
+        ? '<button type="button" class="demo-btn" data-guess-new>' + esc(t('demoNewGame')) + '</button>'
+        : '<form class="demo-form" data-guess-form>' +
+            '<input type="number" min="1" max="100" inputmode="numeric" required placeholder="' + esc(t('demoGuessPh')) + '" aria-label="' + esc(t('demoGuessBtn')) + '">' +
+            '<button type="submit" class="demo-btn">' + esc(t('demoGuessBtn')) + '</button></form>'));
+  }
+  function guessTurn(pid, value, rerender) {
+    var st = guessState();
+    st.log.push('Player ' + pid + ' guessed ' + value);
+    if (value === st.number) {
+      st.log.push('Player ' + pid + ' wins');
+      st.log.push('The correct number is ' + st.number);
+      st.over = true;
+    } else {
+      st.log.push('The guess ' + value + ' is too ' + (value < st.number ? 'low' : 'high'));
+      [2, 3].forEach(function (id) {
+        if (value < st.number) st.ranges[id][0] = Math.max(st.ranges[id][0], value + 1);
+        else st.ranges[id][1] = Math.min(st.ranges[id][1], value - 1);
+      });
+    }
+    if (st.log.length > 9) st.log = st.log.slice(st.log.length - 9);
+    rerender();
+    return st.over;
+  }
+
+  /* --- Markov Chain: frequency-weighted generation, max 20 words --- */
+  var MARKOV_CORPUS = 'hello John, hello Marry. hello John, hello Marry. hello Ahmad hello Anny. hello Omar hello Farry. ' +
+    'the old city wakes before the sun. the market opens and the city smells of bread and spices. ' +
+    'every door in the old city has a story. the story begins at the gate and ends at the market. ' +
+    'bread and spices fill the morning market. the sun rises over the old city walls.';
+  function markovModel() {
+    if (demoState.markovModel) return demoState.markovModel;
+    var words = MARKOV_CORPUS.split(/\s+/);
+    var freq = {};
+    for (var i = 0; i + 1 < words.length; i++) {
+      if (words[i].slice(-1) === '.') continue; // as in fill_database
+      (freq[words[i]] = freq[words[i]] || []).push(words[i + 1]);
+    }
+    demoState.markovModel = { words: words, freq: freq };
+    return demoState.markovModel;
+  }
+  function markovGenerate() {
+    var m = markovModel();
+    var starts = m.words.filter(function (w) { return w.slice(-1) !== '.' && m.freq[w]; });
+    var cur = starts[Math.floor(Math.random() * starts.length)];
+    var out = [cur];
+    while (out.length < 20 && cur.slice(-1) !== '.') {
+      var nexts = m.freq[cur];
+      if (!nexts || !nexts.length) break;
+      cur = nexts[Math.floor(Math.random() * nexts.length)];
+      out.push(cur);
+    }
+    if (out.length < 2) return markovGenerate();
+    return out.join(' ');
+  }
+  function renderMarkovDemo() {
+    if (!demoState.markov) demoState.markov = { tweets: [] };
+    var st = demoState.markov;
+    return demoShell('markov-chain', 'demoMarkovHint',
+      '<div class="demo-log" dir="ltr" aria-live="polite">' +
+        (st.tweets.length
+          ? st.tweets.map(function (tw, i) { return '<div>Tweet ' + (i + 1) + ': ' + esc(tw) + '</div>'; }).join('')
+          : '<div class="demo-log-dim">./tweets_generator 12345 5 corpus.txt</div>') + '</div>' +
+      '<button type="button" class="demo-btn" data-markov-gen>' + esc(t('demoGenerate')) + '</button>');
+  }
+
+  function renderDemoPanel(p) {
+    if (p.demo === 'hekayet') return renderHekayetDemo();
+    if (p.demo === 'digger') return renderDiggerDemo();
+    if (p.demo === 'guess') return renderGuessDemo();
+    if (p.demo === 'markov') return renderMarkovDemo();
+    return '';
+  }
+
+  function refreshDemo(track, pid) {
+    var panel = track.querySelector('[data-panel-pid="' + pid + '"][data-panel-val="demo"]');
+    var proj = DATA.projects.filter(function (x) { return x.id === pid; })[0];
+    if (!panel || !proj) return;
+    panel.innerHTML = renderDemoPanel(proj);
+    bindDemo(track, pid);
+    var log = panel.querySelector('.demo-log');
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+
+  function bindDemo(track, pid) {
+    var panel = track.querySelector('[data-panel-pid="' + pid + '"][data-panel-val="demo"]');
+    if (!panel) return;
+    panel.querySelectorAll('[data-place]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var st = hekayetState();
+        st.stamped[this.getAttribute('data-place')] = true;
+        refreshDemo(track, pid);
+      });
+    });
+    panel.querySelectorAll('[data-move]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        diggerMove(this.getAttribute('data-move'));
+        refreshDemo(track, pid);
+      });
+    });
+    var reset = panel.querySelector('[data-digger-reset]');
+    if (reset) reset.addEventListener('click', function () { demoState.digger = diggerInit(); refreshDemo(track, pid); });
+    var form = panel.querySelector('[data-guess-form]');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var st = guessState();
+      if (st.busy || st.over) return;
+      var input = form.querySelector('input');
+      var value = parseInt(input.value, 10);
+      if (!value || value < 1 || value > 100) return;
+      var rerender = function () { refreshDemo(track, pid); };
+      if (guessTurn(1, value, rerender)) return;
+      st.busy = true;
+      [2, 3].forEach(function (pid2, idx) {
+        setTimeout(function () {
+          var s2 = guessState();
+          if (s2.over) { s2.busy = false; return; }
+          var r = s2.ranges[pid2];
+          var guess = Math.floor((r[0] + r[1]) / 2);
+          var done = guessTurn(pid2, guess, rerender);
+          if (done || pid2 === 3) s2.busy = false;
+        }, 450 * (idx + 1));
+      });
+    });
+    var newGame = panel.querySelector('[data-guess-new]');
+    if (newGame) newGame.addEventListener('click', function () { demoState.guess = guessInit(); refreshDemo(track, pid); });
+    var gen = panel.querySelector('[data-markov-gen]');
+    if (gen) gen.addEventListener('click', function () {
+      if (!demoState.markov) demoState.markov = { tweets: [] };
+      demoState.markov.tweets.push(markovGenerate());
+      if (demoState.markov.tweets.length > 5) demoState.markov.tweets.shift();
+      refreshDemo(track, pid);
+    });
+  }
+
   function renderProjects() {
     var track = document.getElementById('projects-carousel');
     var dots = document.getElementById('carousel-dots');
@@ -133,9 +401,7 @@
       var badge = p.badge ? '<span class="win-pill">★ ' + esc(loc(p.badge)) + '</span>' : '';
       var chips = p.stack.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('');
       var activeTab = state.slideTabs[p.id] || 'overview';
-      var isOverview = activeTab !== 'code';
-
-      var cp = p.codePreview || { lang: 'Code', note: { en: '', ar: '', he: '' }, snippet: '' };
+      var isOverview = activeTab !== 'demo';
       return '<div class="carousel-slide" data-slide-idx="' + i + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + DATA.projects.length + '">' +
         '<article class="p-card" data-spot>' +
           '<div class="p-poster p-poster-v7 ' + p.posterTheme + '">' +
@@ -146,23 +412,16 @@
           '<div class="p-body">' +
             '<div class="p-tabs" role="tablist" aria-label="' + esc(loc(p.title)) + '">' +
               '<button type="button" class="p-tab" role="tab" aria-selected="' + (isOverview ? 'true' : 'false') + '" data-tab-pid="' + esc(p.id) + '" data-tab-val="overview">' + esc(t('tabOverview')) + '</button>' +
-              '<button type="button" class="p-tab" role="tab" aria-selected="' + (!isOverview ? 'true' : 'false') + '" data-tab-pid="' + esc(p.id) + '" data-tab-val="code">' + esc(t('tabCode')) + '</button>' +
+              '<button type="button" class="p-tab" role="tab" aria-selected="' + (!isOverview ? 'true' : 'false') + '" data-tab-pid="' + esc(p.id) + '" data-tab-val="demo">' + esc(t('tabDemo')) + '</button>' +
             '</div>' +
             '<div class="p-panel" data-panel-pid="' + esc(p.id) + '" data-panel-val="overview"' + (isOverview ? '' : ' hidden') + '>' +
               '<p class="p-desc">' + esc(loc(p.description)) + '</p>' +
             '</div>' +
-            '<div class="p-panel" data-panel-pid="' + esc(p.id) + '" data-panel-val="code"' + (!isOverview ? '' : ' hidden') + '>' +
-              '<div class="code-card">' +
-                '<div class="code-card-head">' +
-                  '<span class="code-lang">' + esc(cp.lang) + '</span>' +
-                  '<button type="button" class="code-copy-btn" data-copy-code-pid="' + esc(p.id) + '">' + esc(t('copyCode')) + '</button>' +
-                '</div>' +
-                '<pre class="code-pre"><code>' + esc(cp.snippet) + '</code></pre>' +
-              '</div>' +
-              '<p class="code-note">' + esc(loc(cp.note)) + '</p>' +
+            '<div class="p-panel" data-panel-pid="' + esc(p.id) + '" data-panel-val="demo"' + (!isOverview ? '' : ' hidden') + '>' +
+              renderDemoPanel(p) +
             '</div>' +
             '<div class="p-footer"><div class="chips">' + chips + '</div>' +
-              '<a href="' + esc(p.linkUrl) + '" target="_blank" rel="noopener noreferrer" class="p-link">' + esc(loc(p.linkLabel)) + '<span class="ext-arrow" aria-hidden="true">↗</span></a>' +
+              (p.linkUrl ? '<a href="' + esc(p.linkUrl) + '" target="_blank" rel="noopener noreferrer" class="p-link">' + esc(loc(p.linkLabel)) + '<span class="ext-arrow" aria-hidden="true">↗</span></a>' : '') +
             '</div>' +
           '</div>' +
         '</article>' +
@@ -188,24 +447,7 @@
       });
     });
 
-    // Copy code buttons
-    track.querySelectorAll('[data-copy-code-pid]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var b = this;
-        var pid = b.getAttribute('data-copy-code-pid');
-        var proj = DATA.projects.filter(function (x) { return x.id === pid; })[0];
-        if (!proj || !proj.codePreview) return;
-        copyText(proj.codePreview.snippet, function () {
-          b.classList.add('is-copied');
-          b.textContent = t('copied');
-          announce(t('copied'));
-          setTimeout(function () {
-            b.classList.remove('is-copied');
-            b.textContent = t('copyCode');
-          }, 1600);
-        });
-      });
-    });
+    DATA.projects.forEach(function (proj) { bindDemo(track, proj.id); });
 
     // Dots click
     dots.querySelectorAll('[data-dot-idx]').forEach(function (dot) {
@@ -255,7 +497,7 @@
     var isDown = false, startX = 0, startScroll = 0, moved = false;
     track.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse') return; // let touch use native scroll-snap smoothly
-      if (e.target.closest('button, a, pre, code')) return;
+      if (e.target.closest('button, a, input, select, textarea, .demo')) return;
       isDown = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
       track.classList.add('is-dragging');
     });
@@ -285,6 +527,7 @@
 
     // Keyboard Left/Right navigation when carousel is focused
     track.addEventListener('keydown', function (e) {
+      if (e.target.closest && e.target.closest('input, textarea, select, .demo')) return;
       var isRtl = document.documentElement.getAttribute('dir') === 'rtl';
       if (e.key === 'ArrowRight') {
         e.preventDefault();
