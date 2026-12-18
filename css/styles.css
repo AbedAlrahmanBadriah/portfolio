@@ -1214,3 +1214,14 @@ html[dir="rtl"] .carousel-arrow .arrow-icon {
 .p-poster-v7 {
   min-height: 176px;
 }
+
+/* Mobile topbar: everything must fit without horizontal scrolling */
+html, body { overflow-x: clip; }
+@media (max-width: 640px) {
+  .topbar-inner { gap: 0.5rem; }
+  .brand [data-i18n="brand"] { display: none; }
+  .ctrl-kbd { display: none; }
+  #lang-label { display: none; }
+  .ctrl-btn, .lang-btn { padding-inline: 0.55rem; }
+  .topbar-actions { gap: 0.3rem; margin-inline-start: auto; }
+}
