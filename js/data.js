@@ -49,17 +49,17 @@
         num: '02',
         featured: false,
         posterTheme: 'theme-cpp-b',
-        yearTag: 'C++ · SFML · OOP',
+        yearTag: 'C++ · OOP · CONSOLE',
         badge: null,
         title: { en: 'Digger', ar: 'Digger', he: 'Digger' },
-        subtitle: 'COLLABORATIVE C++ / OOP GAME PROJECT',
+        subtitle: 'OOP COURSE PROJECT · oop1_ex02',
         description: {
-          en: 'Collaborative C++ and SFML game project practicing object-oriented design, clean separation between Controller, Board, Digger, and Guard classes, and level parsing from Board.txt. Collect the gems while the guard hunts you down with greedy Manhattan-distance chasing.',
-          ar: 'مشروع لعبة جماعي بلغة ‏C++‏ ومكتبة SFML لتطبيق مبادئ البرمجة كائنية التوجّه (OOP)، مع فصل المسؤوليات بين فئات Controller وBoard وDigger وGuard وقراءة المراحل من Board.txt. اجمع الجواهر بينما يطاردك الحارس بخوارزمية جشعة تعتمد مسافة مانهاتن.',
+          en: 'Turn-based console implementation of the classic Digger game in C++, built for an OOP course exercise. Eat all the diamonds (15 points each) while avoiding the guards, clear a limited number of stones to open paths, and finish levels read from Board.txt — with clean separation between Controller, Board, Digger, and Guard classes and a greedy Manhattan-distance guard chase.',
+          ar: 'تنفيذ لعبة Digger الكلاسيكية في وحدة التحكّم بلغة C++، ضمن تمرين في مساق البرمجة كائنية التوجّه. كُل كل الألماسات (15 نقطة لكل واحدة) وتجنّب الحراس، وأزِل عدداً محدوداً من الحجارة لفتح الطرق، وأنهِ مراحل تُقرأ من Board.txt — مع فصل واضح بين فئات Controller وBoard وDigger وGuard ومطاردة حارس جشعة بمسافة مانهاتن.',
           he: 'פרויקט משחק משותף ב־C++‏ ו-SFML לתרגול תכנות מונחה עצמים (OOP), עם הפרדה בין המחלקות Controller, Board, Digger ו-Guard וטעינת שלבים מ-Board.txt. אספו את האבנים בזמן שהשומר רודף אחריכם במרדף חמדני לפי מרחק מנהטן.'
         },
-        stack: ['C++', 'SFML', 'OOP', 'CMake', 'Team Repo'],
-        linkUrl: null,
+        stack: ['C++', 'OOP', 'STL', 'CMake'],
+        linkUrl: 'https://github.com/AbedAlrahmanBadriah/oop1_ex02',
         linkLabel: { en: 'Source on GitHub', ar: 'الشيفرة على GitHub', he: 'קוד ב-GitHub' },
         demo: 'digger'
       },

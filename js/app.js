@@ -224,7 +224,7 @@
     if (st.walls[nx + ',' + ny]) return;
     st.digger = { x: nx, y: ny };
     st.msg = '';
-    if (st.gems[nx + ',' + ny]) { delete st.gems[nx + ',' + ny]; st.score += 10; }
+    if (st.gems[nx + ',' + ny]) { delete st.gems[nx + ',' + ny]; st.score += 15; }
     if (!Object.keys(st.gems).length) { st.msg = t('demoDiggerWin'); demoState.digger = diggerInit(); demoState.digger.msg = st.msg; demoState.digger.score = st.score; return; }
     // guard: greedy step reducing Manhattan distance (as in the game)
     var options = [[0, -1], [0, 1], [-1, 0], [1, 0]].map(function (o) {
