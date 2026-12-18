@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AB">
+  <rect width="64" height="64" rx="14" fill="#0B0C0E"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#2A2D33" stroke-width="2"/>
+  <text x="29" y="41" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="27" font-weight="700" letter-spacing="-2" fill="#F4F3EF">AB</text>
+  <circle cx="50" cy="45" r="3.5" fill="#FF5733"/>
+</svg>
