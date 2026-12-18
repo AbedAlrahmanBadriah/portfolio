@@ -1181,6 +1181,14 @@ html[dir="rtl"] .carousel-arrow .arrow-icon {
 }
 .demo-pad button:hover { border-color: var(--accent); color: var(--accent); }
 
+.demo-threads { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.demo-thread {
+  font-family: var(--font-mono); font-size: 0.7rem;
+  padding: 0.3rem 0.6rem; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-3);
+}
+.demo-thread.is-busy { border-color: var(--accent); color: var(--accent); }
+
 /* Server / generator log */
 .demo-log {
   padding: 0.8rem 0.95rem; border-radius: 9px;

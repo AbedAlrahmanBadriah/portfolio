@@ -323,11 +323,58 @@
       '<button type="button" class="demo-btn" data-markov-gen>' + esc(t('demoGenerate')) + '</button>');
   }
 
+  /* --- HTTP Server: thread pool (4 threads) serving files, exact statuses --- */
+  var HTTP_ROUTES = [
+    { method: 'GET', path: '/index.html', status: 'HTTP/1.0 200 OK', detail: 'text/html' },
+    { method: 'GET', path: '/photo.png', status: 'HTTP/1.0 200 OK', detail: 'image/png' },
+    { method: 'GET', path: '/files', status: 'HTTP/1.0 302 Found', detail: 'Location: /files/' },
+    { method: 'GET', path: '/files/', status: 'HTTP/1.0 200 OK', detail: 'text/html · directory listing' },
+    { method: 'GET', path: '/missing.txt', status: 'HTTP/1.0 404 Not Found', detail: 'File not found.' },
+    { method: 'POST', path: '/index.html', status: 'HTTP/1.0 501 Not supported', detail: 'Method is not supported.' }
+  ];
+  function httpState() {
+    if (!demoState.http) demoState.http = { threads: [null, null, null, null], queue: [], log: ['./server 8080 4 10 100'] };
+    return demoState.http;
+  }
+  function renderHttpDemo() {
+    var st = httpState();
+    var btns = HTTP_ROUTES.map(function (r, i) {
+      return '<button type="button" class="demo-place" data-route="' + i + '" dir="ltr">' +
+        '<span>' + esc(r.method + ' ' + r.path) + '</span></button>';
+    }).join('');
+    var threads = st.threads.map(function (th, i) {
+      return '<span class="demo-thread' + (th ? ' is-busy' : '') + '">' + esc(t('demoThread')) + ' ' + (i + 1) +
+        (th ? ' · ' + esc(th) : ' · idle') + '</span>';
+    }).join('');
+    return demoShell('http-server', 'demoHttpHint',
+      '<div class="demo-places">' + btns + '</div>' +
+      '<div class="demo-threads" dir="ltr">' + threads + '</div>' +
+      '<div class="demo-meta"><span>' + esc(t('demoQueue')) + ' <strong>' + st.queue.length + '</strong></span></div>' +
+      '<div class="demo-log" dir="ltr" aria-live="polite">' +
+        st.log.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') + '</div>');
+  }
+  function httpDispatch(track, route) {
+    var st = httpState();
+    var free = st.threads.indexOf(null);
+    if (free === -1) { st.queue.push(route); refreshDemo(track, 'http-server'); return; }
+    st.threads[free] = route.method + ' ' + route.path;
+    refreshDemo(track, 'http-server');
+    setTimeout(function () {
+      var s2 = httpState();
+      s2.threads[free] = null;
+      s2.log.push(route.method + ' ' + route.path + ' -> ' + route.status + ' · ' + route.detail);
+      if (s2.log.length > 7) s2.log = s2.log.slice(s2.log.length - 7);
+      refreshDemo(track, 'http-server');
+      if (s2.queue.length) httpDispatch(track, s2.queue.shift());
+    }, 650 + Math.random() * 500);
+  }
+
   function renderDemoPanel(p) {
     if (p.demo === 'hekayet') return renderHekayetDemo();
     if (p.demo === 'digger') return renderDiggerDemo();
     if (p.demo === 'guess') return renderGuessDemo();
     if (p.demo === 'markov') return renderMarkovDemo();
+    if (p.demo === 'http') return renderHttpDemo();
     return '';
   }
 
@@ -383,6 +430,11 @@
     });
     var newGame = panel.querySelector('[data-guess-new]');
     if (newGame) newGame.addEventListener('click', function () { demoState.guess = guessInit(); refreshDemo(track, pid); });
+    panel.querySelectorAll('[data-route]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        httpDispatch(track, HTTP_ROUTES[parseInt(this.getAttribute('data-route'), 10)]);
+      });
+    });
     var gen = panel.querySelector('[data-markov-gen]');
     if (gen) gen.addEventListener('click', function () {
       if (!demoState.markov) demoState.markov = { tweets: [] };

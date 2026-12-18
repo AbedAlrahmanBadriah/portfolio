@@ -100,6 +100,25 @@
         linkUrl: 'https://github.com/AbedAlrahmanBadriah/markov-chain',
         linkLabel: { en: 'Source on GitHub', ar: 'الشيفرة على GitHub', he: 'קוד ב-GitHub' },
         demo: 'markov'
+      },
+      {
+        id: 'http-server',
+        num: '05',
+        featured: false,
+        posterTheme: 'theme-cpp-a',
+        yearTag: 'C · HTTP · THREAD POOL',
+        badge: null,
+        title: { en: 'HTTP Server with Thread Pool', ar: 'خادم HTTP مع تجمّع خيوط', he: 'שרת HTTP עם מאגר חוטים' },
+        subtitle: 'MULTITHREADED WEB SERVER IN C',
+        description: {
+          en: 'Multithreaded HTTP server in C: a thread pool with a bounded work queue handles client requests concurrently. It serves static files with MIME types by extension, streams file content, generates HTML directory listings, redirects directories missing a trailing slash (302), and answers with proper status codes — 400, 403, 404, 500, and 501 for unsupported methods.',
+          ar: 'خادم HTTP متعدّد الخيوط بلغة C: تجمّع خيوط مع قائمة عمل محدودة الحجم يعالج طلبات العملاء بالتزامن. يقدّم الملفات الثابتة مع نوع MIME بحسب الامتداد، ويبثّ محتوى الملفات، ويولّد قوائم HTML لمحتويات المجلدات، ويعيد توجيه المجلدات التي ينقصها الشرطة المائلة الأخيرة (302)، ويردّ برموز حالة صحيحة — 400 و403 و404 و500 و501 للطرق غير المدعومة.',
+          he: 'שרת HTTP מרובה חוטים ב-C: מאגר חוטים עם תור עבודה מוגבל מטפל בבקשות לקוחות במקביל. מגיש קבצים סטטיים עם סוג MIME לפי סיומת, מזרים תוכן קבצים, מייצר רשימות HTML של תוכן תיקיות, מפנה תיקיות בלי לוכסן סוגר (302), ומשיב בקודי סטטוס נכונים — 400, 403, 404, 500 ו-501 לשיטות לא נתמכות.'
+        },
+        stack: ['C', 'pthreads', 'Thread Pool', 'TCP Sockets', 'HTTP/1.0'],
+        linkUrl: 'https://github.com/AbedAlrahmanBadriah/http_server',
+        linkLabel: { en: 'Source on GitHub', ar: 'الشيفرة على GitHub', he: 'קוד ב-GitHub' },
+        demo: 'http'
       }
     ],
 
@@ -171,6 +190,8 @@
         demoGuessBtn: 'Guess', demoGuessPh: '1–100', demoNewGame: 'New game',
         demoMarkovHint: 'Generates a sentence from a small corpus, choosing each next word by frequency — up to 20 words.',
         demoGenerate: 'Generate tweet',
+        demoHttpHint: 'Send requests to the server — a pool of 4 threads handles them concurrently, extra requests wait in the queue.',
+        demoThread: 'Thread', demoQueue: 'In queue',
         prevSlide: 'Previous project',
         nextSlide: 'Next project',
         secStackTitle: 'Technologies & Tools',
@@ -224,6 +245,8 @@
         demoGuessBtn: 'خمّن', demoGuessPh: '1–100', demoNewGame: 'لعبة جديدة',
         demoMarkovHint: 'يولّد جملة من نص صغير، مختاراً كل كلمة تالية بحسب تكرارها — حتى 20 كلمة.',
         demoGenerate: 'ولّد تغريدة',
+        demoHttpHint: 'أرسل طلبات إلى الخادم — تجمّع من 4 خيوط يعالجها بالتزامن، والطلبات الزائدة تنتظر في القائمة.',
+        demoThread: 'خيط', demoQueue: 'في الانتظار',
         prevSlide: 'المشروع السابق',
         nextSlide: 'المشروع التالي',
         secStackTitle: 'التقنيات والأدوات',
@@ -277,6 +300,8 @@
         demoGuessBtn: 'נחשו', demoGuessPh: '1–100', demoNewGame: 'משחק חדש',
         demoMarkovHint: 'מייצר משפט מטקסט קטן, בבחירת כל מילה הבאה לפי שכיחותה — עד 20 מילים.',
         demoGenerate: 'יצירת ציוץ',
+        demoHttpHint: 'שלחו בקשות לשרת — מאגר של 4 חוטים מטפל בהן במקביל, ובקשות נוספות ממתינות בתור.',
+        demoThread: 'חוט', demoQueue: 'בתור',
         prevSlide: 'הפרויקט הקודם',
         nextSlide: 'הפרויקט הבא',
         secStackTitle: 'כלים וטכנולוגיות',
