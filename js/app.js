@@ -710,26 +710,6 @@
     });
   }
 
-  function validateForm() {
-    var nameEl = document.getElementById('sender-name');
-    var emailEl = document.getElementById('sender-email');
-    var msgEl = document.getElementById('sender-message');
-    var errs = [];
-    [['sender-name', 'err-name'], ['sender-email', 'err-email'], ['sender-message', 'err-message']].forEach(function (p) {
-      document.getElementById(p[0]).removeAttribute('aria-invalid'); document.getElementById(p[1]).textContent = '';
-    });
-    if (!nameEl.value.trim()) { nameEl.setAttribute('aria-invalid', 'true'); document.getElementById('err-name').textContent = t('errName'); errs.push({ id: 'sender-name', text: t('errName') }); }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) { emailEl.setAttribute('aria-invalid', 'true'); document.getElementById('err-email').textContent = t('errEmail'); errs.push({ id: 'sender-email', text: t('errEmail') }); }
-    if (!msgEl.value.trim()) { msgEl.setAttribute('aria-invalid', 'true'); document.getElementById('err-message').textContent = t('errMsg'); errs.push({ id: 'sender-message', text: t('errMsg') }); }
-    var sum = document.getElementById('form-summary');
-    if (errs.length) {
-      sum.hidden = false;
-      sum.innerHTML = '<strong>' + esc(t('errTitle')) + '</strong><ul>' + errs.map(function (e) { return '<li><a href="#' + e.id + '">' + esc(e.text) + '</a></li>'; }).join('') + '</ul>';
-      return null;
-    }
-    sum.hidden = true;
-    return { name: nameEl.value.trim(), email: emailEl.value.trim(), message: msgEl.value.trim() };
-  }
 
   function bindEvents() {
     document.getElementById('theme-btn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); });
@@ -754,17 +734,6 @@
       });
     });
 
-    document.getElementById('contact-form').addEventListener('submit', function (e) {
-      e.preventDefault(); var d = validateForm(); if (!d) return;
-      document.getElementById('form-status').textContent = t('statusSent'); announce(t('statusSent'));
-      window.location.href = 'mailto:' + DATA.meta.email + '?subject=' + encodeURIComponent('Portfolio inquiry from ' + d.name) + '&body=' + encodeURIComponent('Name: ' + d.name + '\nEmail: ' + d.email + '\n\n' + d.message);
-    });
-    document.getElementById('copy-draft-btn').addEventListener('click', function () {
-      var d = validateForm(); if (!d) return;
-      copyText('To: ' + DATA.meta.email + '\nFrom: ' + d.name + ' <' + d.email + '>\n\n' + d.message, function () {
-        document.getElementById('form-status').textContent = t('statusCopied'); announce(t('statusCopied'));
-      });
-    });
 
     var pBack = document.getElementById('palette-backdrop');
     pBack.addEventListener('click', function (e) { if (e.target === pBack) closePalette(); });
