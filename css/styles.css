@@ -1135,7 +1135,7 @@ html[dir="rtl"] .carousel-arrow .arrow-icon {
 }
 .demo-btn-ghost:hover { color: var(--ink); border-color: var(--accent); opacity: 1; }
 
-/* Hekayet passport */
+/* Hikayat Suq passport */
 .demo-places { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 .demo-place {
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;

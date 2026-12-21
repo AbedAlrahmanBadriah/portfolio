@@ -22,16 +22,16 @@
 
     projects: [
       {
-        id: 'hekayet-hajar',
+        id: 'hikayat-suq',
         num: '01',
         featured: true,
         posterTheme: 'theme-hackathon',
         yearTag: '2026 · ITIQ HACKATHON',
         badge: { en: 'Winner · Team', ar: 'فريق فائز', he: 'צוות זוכה' },
         title: {
-          en: 'Hekayet Hajar w Zawiya',
-          ar: 'حكاية حجر وزاوية',
-          he: 'סיפור של אבן ופינה'
+          en: 'Hikayat Suq',
+          ar: 'حكاية سوق',
+          he: 'סיפור שוק'
         },
         subtitle: 'JERUSALEM INNOVATES 2026 · TOURISM TRACK',
         description: {
@@ -42,7 +42,7 @@
         stack: ['React', 'Vite', 'Leaflet', 'Gemini API', 'PWA', 'QR'],
         linkUrl: 'https://github.com/Mohammad-Othman-del/HACKATHON_2026',
         linkLabel: { en: 'Source on GitHub', ar: 'الشيفرة على GitHub', he: 'קוד ב-GitHub' },
-        demo: 'hekayet'
+        demo: 'hikayat-suq'
       },
       {
         id: 'digger',
@@ -181,7 +181,7 @@
         secWorkSub: 'Swipe, drag, or use the arrows to explore each project — and try a small live demo of how it works.',
         tabOverview: 'Overview',
         tabDemo: 'Live Demo',
-        demoHekayetHint: 'Discover a place to earn its passport stamp (+10 points), just like in the app.',
+        demoSuqHint: 'Discover a place to earn its passport stamp (+10 points), just like in the app.',
         demoPoints: 'points',
         demoStamps: 'stamps',
         demoDiggerHint: 'Collect every gem. The guard moves after you — greedy Manhattan chase, as in the game.',
@@ -201,7 +201,7 @@
         secJourneySub: 'My academic path and key milestones so far.',
         trackAll: 'All', trackSystems: 'Systems', trackOop: 'OOP', trackWebnet: 'Web & Net', trackMath: 'Math',
         tlWinTitle: 'Jerusalem Innovates 2026 — Winning Team',
-        tlWinSub: 'Built Hekayet Hajar w Zawiya with a team (ITIQ, Tourism track): a React/Vite PWA with QR place stories, Leaflet maps, and a Gemini guide.',
+        tlWinSub: 'Built Hikayat Suq with a team (ITIQ, Tourism track): a React/Vite PWA with QR place stories, Leaflet maps, and a Gemini guide.',
         tlJmcTitle: 'Hadassah Academic College (JMC)',
         tlJmcSub: 'B.Sc. Computer Science · 2nd Year · Expected 2028',
         tlJceTitle: 'Azrieli College of Engineering (JCE)',
@@ -237,7 +237,7 @@
         secWorkSub: 'اسحب أو استخدم الأسهم للتنقّل بين المشاريع — وجرّب عرضاً حياً صغيراً لطريقة عمل كل مشروع.',
         tabOverview: 'نظرة عامة',
         tabDemo: 'عرض حي',
-        demoHekayetHint: 'اكتشف مكاناً لتحصل على ختمه في الجواز (+10 نقاط)، تماماً كما في التطبيق.',
+        demoSuqHint: 'اكتشف مكاناً لتحصل على ختمه في الجواز (+10 نقاط)، تماماً كما في التطبيق.',
         demoPoints: 'نقطة',
         demoStamps: 'أختام',
         demoDiggerHint: 'اجمع كل الجواهر. الحارس يتحرّك بعدك — مطاردة جشعة بمسافة مانهاتن كما في اللعبة.',
@@ -257,7 +257,7 @@
         secJourneySub: 'خلفيتي الأكاديمية وأبرز المحطات العملية حتى الآن.',
         trackAll: 'الكل', trackSystems: 'أنظمة', trackOop: 'OOP', trackWebnet: 'ويب وشبكات', trackMath: 'رياضيات',
         tlWinTitle: 'Jerusalem Innovates 2026 — فريق فائز',
-        tlWinSub: 'عملت ضمن فريق على تطوير مشروع حكاية حجر وزاوية (تنظيم ITIQ): تطبيق React/Vite تقدّمي بقصص أماكن عبر QR وخرائط Leaflet ودليل Gemini.',
+        tlWinSub: 'عملت ضمن فريق على تطوير مشروع حكاية سوق (تنظيم ITIQ): تطبيق React/Vite تقدّمي بقصص أماكن عبر QR وخرائط Leaflet ودليل Gemini.',
         tlJmcTitle: 'كلية هداسا الأكاديمية (JMC)',
         tlJmcSub: 'بكالوريوس علوم الحاسوب · السنة الثانية · التخرّج المتوقع 2028',
         tlJceTitle: 'كلية عزرائيلي للهندسة (JCE)',
@@ -293,7 +293,7 @@
         secWorkSub: 'החליקו, גררו או השתמשו בחצים כדי לדפדף בין הפרויקטים — ונסו הדגמה חיה קטנה של כל פרויקט.',
         tabOverview: 'סקירה',
         tabDemo: 'הדגמה חיה',
-        demoHekayetHint: 'גלו מקום כדי לקבל את חותמת הדרכון שלו (+10 נקודות), בדיוק כמו באפליקציה.',
+        demoSuqHint: 'גלו מקום כדי לקבל את חותמת הדרכון שלו (+10 נקודות), בדיוק כמו באפליקציה.',
         demoPoints: 'נקודות',
         demoStamps: 'חותמות',
         demoDiggerHint: 'אספו את כל האבנים. השומר זז אחריכם — מרדף חמדני במרחק מנהטן, כמו במשחק.',
@@ -313,7 +313,7 @@
         secJourneySub: 'הרקע האקדמי ואבני הדרך המרכזיות עד כה.',
         trackAll: 'הכל', trackSystems: 'מערכות', trackOop: 'OOP', trackWebnet: 'ווב ורשתות', trackMath: 'מתמטיקה',
         tlWinTitle: 'Jerusalem Innovates 2026 — צוות זוכה',
-        tlWinSub: 'פיתחנו בצוות את סיפור של אבן ופינה (ITIQ): אפליקציית React/Vite עם סיפורי מקומות ב-QR, מפות Leaflet ומדריך Gemini.',
+        tlWinSub: 'פיתחנו בצוות את סיפור שוק (ITIQ): אפליקציית React/Vite עם סיפורי מקומות ב-QR, מפות Leaflet ומדריך Gemini.',
         tlJmcTitle: 'המכללה האקדמית הדסה (JMC)',
         tlJmcSub: 'תואר ראשון במדעי המחשב · שנה ב׳ · סיום משוער 2028',
         tlJceTitle: 'המכללה האקדמית להנדסה עזריאלי (JCE)',

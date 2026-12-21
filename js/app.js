@@ -135,30 +135,30 @@
       '<p class="demo-hint">' + esc(t(hintKey)) + '</p>' + bodyHtml + '</div>';
   }
 
-  /* --- Hekayet Hajar: discover places, collect passport stamps (+10) --- */
-  var HEKAYET_PLACES = [
+  /* --- Hikayat Suq: discover places, collect passport stamps (+10) --- */
+  var SUQ_PLACES = [
     { id: 'glass', name: { en: 'Al-Qandil Glass Workshop', ar: 'ورشة زجاج القنديل', he: 'סדנת הזכוכית אל-קנדיל' } },
     { id: 'bakery', name: { en: "The Old Ka'ak Oven", ar: 'فرن الكعك القديم', he: 'תנור הכעך הישן' } },
     { id: 'spices', name: { en: 'Saffron Spice Shop', ar: 'عطارة الزعفران', he: 'חנות התבלינים זעפרן' } },
     { id: 'damascus', name: { en: 'Damascus Gate', ar: 'باب العامود', he: 'שער שכם' } }
   ];
-  function hekayetState() {
-    if (!demoState.hekayet) demoState.hekayet = { stamped: {} };
-    return demoState.hekayet;
+  function suqState() {
+    if (!demoState.suq) demoState.suq = { stamped: {} };
+    return demoState.suq;
   }
-  function renderHekayetDemo() {
-    var st = hekayetState();
+  function renderSuqDemo() {
+    var st = suqState();
     var count = Object.keys(st.stamped).length;
-    var btns = HEKAYET_PLACES.map(function (pl) {
+    var btns = SUQ_PLACES.map(function (pl) {
       var done = !!st.stamped[pl.id];
       return '<button type="button" class="demo-place' + (done ? ' is-stamped' : '') + '" data-place="' + pl.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">' +
         '<span>' + esc(loc(pl.name)) + '</span><span class="demo-stamp" aria-hidden="true">' + (done ? '✓ +10' : 'QR') + '</span></button>';
     }).join('');
-    return demoShell('hekayet-hajar', 'demoHekayetHint',
+    return demoShell('hikayat-suq', 'demoSuqHint',
       '<div class="demo-places">' + btns + '</div>' +
       '<div class="demo-meta"><span><strong>' + (count * 10) + '</strong> ' + esc(t('demoPoints')) + '</span>' +
-      '<span>' + count + ' / ' + HEKAYET_PLACES.length + ' ' + esc(t('demoStamps')) + '</span></div>' +
-      '<div class="demo-progress" aria-hidden="true"><span style="width:' + (count / HEKAYET_PLACES.length * 100) + '%"></span></div>');
+      '<span>' + count + ' / ' + SUQ_PLACES.length + ' ' + esc(t('demoStamps')) + '</span></div>' +
+      '<div class="demo-progress" aria-hidden="true"><span style="width:' + (count / SUQ_PLACES.length * 100) + '%"></span></div>');
   }
 
   /* --- Digger: collect gems, guard chases with greedy Manhattan steps --- */
@@ -370,7 +370,7 @@
   }
 
   function renderDemoPanel(p) {
-    if (p.demo === 'hekayet') return renderHekayetDemo();
+    if (p.demo === 'hikayat-suq') return renderSuqDemo();
     if (p.demo === 'digger') return renderDiggerDemo();
     if (p.demo === 'guess') return renderGuessDemo();
     if (p.demo === 'markov') return renderMarkovDemo();
@@ -393,7 +393,7 @@
     if (!panel) return;
     panel.querySelectorAll('[data-place]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var st = hekayetState();
+        var st = suqState();
         st.stamped[this.getAttribute('data-place')] = true;
         refreshDemo(track, pid);
       });
