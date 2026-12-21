@@ -381,7 +381,7 @@ copyBtn.addEventListener('click', function(){
     setTimeout(function(){ copyBtn.textContent = t('copy'); }, 1800);
   }
   if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText('abedbadriah2002@gmail.com').then(done, done);
+    navigator.clipboard.writeText('abdelrahman@abadrieh.dev').then(done, done);
   } else { done(); }
 });
 document.getElementById('top-btn').addEventListener('click', function(){
