@@ -364,3 +364,127 @@ section[id],.closing[id]{scroll-margin-top:72px}
   .header-inner{padding:8px 14px;gap:10px}
   .brand{font-size:17px}
 }
+
+/* ---------- compact phone/tablet pass (approved 2026-12-21) ----------
+   Header controls styled at every width (they were unstyled default
+   buttons, stacking/wrapping on phone and iPad portrait), tablet
+   header tightened so it stays on one row, and the approved compact
+   mobile layout below 760/640px. Desktop layout otherwise unchanged. */
+.header-inner{flex-wrap:nowrap}
+.brand,.main-nav,.palette-btn{flex:none}
+.palette-btn{white-space:nowrap}
+.lang-group{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang-btn{background:none;border:0;color:var(--ink-2);font-size:12.5px;font-weight:600;
+  padding:7px 11px;min-height:34px;line-height:1;white-space:nowrap}
+.lang-btn:hover{color:var(--accent)}
+.lang-btn[aria-pressed="true"]{background:var(--accent);color:#F6F1E7}
+html[data-theme="dark"] .lang-btn[aria-pressed="true"]{color:#16181A}
+.theme-btn{background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;
+  padding:7px 12px;min-height:34px;flex:none;white-space:nowrap}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* iPad / tablet: keep the header on one row in every language */
+@media (min-width:761px) and (max-width:1024px){
+  .header-inner{padding-inline:20px;gap:12px}
+  .brand{font-size:17px}
+  .main-nav{gap:12px;margin-inline-start:2px}
+  .main-nav a{font-size:13.5px;white-space:nowrap}
+  section{padding-block:64px 6px}
+  .hero{padding-top:56px}
+}
+@media (min-width:761px) and (max-width:860px){
+  /* no room for brand + nav + Ctrl K + controls; shortcut still works */
+  .palette-btn{display:none}
+}
+
+@media (max-width:760px){
+  /* --- header: one compact row, styled controls, no Ctrl K --- */
+  .header-inner{padding:7px 14px;gap:9px;flex-wrap:nowrap}
+  .brand{font-size:15px;letter-spacing:-.01em}
+  html[lang="en"] .brand{font-size:14px}
+  .palette-btn{display:none}
+  .lang-group{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+  .lang-btn{background:none;border:0;color:var(--ink-2);font-size:11.5px;font-weight:600;
+    padding:6px 8px;min-height:34px;line-height:1}
+  .lang-btn[aria-pressed="true"]{background:var(--accent);color:#F6F1E7}
+  .theme-btn{background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);
+    font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:6px 9px;min-height:34px;flex:none}
+  section[id],.closing[id]{scroll-margin-top:64px}
+}
+@media (max-width:640px){
+  :root{--route-pad:30px;--route-x:6px;--node-off:-18px}
+  body{font-size:15.5px;line-height:1.72}
+  .wrap{padding-inline:16px}
+  section{padding-block:44px 2px}
+  .hop{font-size:11px;letter-spacing:.14em;gap:10px;margin-bottom:16px}
+  .hop .rule{background:var(--line-strong);opacity:.32}
+  h2.sec-title{font-size:28px;margin-bottom:6px}
+  html[lang="ar"] h2.sec-title{line-height:1.42}
+  .sec-intro{margin-bottom:26px;font-size:15.5px}
+  /* hero */
+  .hero{padding-top:30px}
+  .hero .status{font-size:11px;margin-bottom:14px}
+  h1.name{font-size:42px;line-height:1.16}
+  html[lang="ar"] h1.name{font-size:40px;line-height:1.32}
+  .hero-line{font-size:22px;line-height:1.42;margin-top:10px}
+  html[lang="ar"] .hero-line{line-height:1.55}
+  .hero-sub{font-size:16.5px;margin-top:20px}
+  .direction{font-size:16px;margin-top:18px;padding-inline-start:14px}
+  .meta-table{margin-top:30px}
+  .meta-row{grid-template-columns:96px 1fr;gap:10px;padding-block:10px}
+  .meta-row .k{font-size:10.5px;letter-spacing:.12em}
+  .meta-row .v{font-size:15px}
+  .cta-row{margin-top:26px;gap:10px}
+  .pill{padding:9px 20px;min-height:44px;font-size:15px}
+  /* now: back to a compact 2x2 */
+  .now-grid{grid-template-columns:1fr 1fr}
+  .now-cell{padding:18px 0 20px;border-bottom:1px solid var(--line)}
+  .now-cell:nth-child(odd){border-inline-end:1px solid var(--line);padding-inline-end:14px}
+  .now-cell:nth-child(even){padding-inline-start:14px}
+  .now-cell:nth-child(n+3){border-bottom:0}
+  .now-cell .lab{font-size:10.5px;margin-bottom:8px}
+  .now-cell p{font-size:14.5px;line-height:1.72}
+  .stamp-badge{position:static;display:inline-block;transform:rotate(-4deg);
+    font-size:9px;padding:3px 7px;margin-bottom:10px}
+  /* projects */
+  .project{gap:20px;padding-block:34px}
+  .p-num{font-size:11.5px}
+  .p-title{font-size:26px;margin-block:5px 4px}
+  html[lang="ar"] .p-title{line-height:1.45}
+  .p-fact{font-size:10.5px;letter-spacing:.12em;margin-bottom:12px}
+  .p-desc{font-size:15.5px}
+  .p-stack{font-size:11px;margin-top:14px}
+  .p-link{margin-top:10px}
+  .demo-head{padding:8px 12px;font-size:10px}
+  .demo-body{padding:14px}
+  .demo-msg{font-size:13.5px}
+  .log{font-size:11.5px;min-height:118px;padding:11px 12px}
+  .markov-out{font-size:18px;min-height:84px}
+  .digger-grid{grid-template-columns:repeat(7,28px)}
+  .dcell{width:28px;height:28px}
+  .digger-wrap{gap:14px}
+  .stamp-slot{font-size:9px}
+  .thread{min-height:62px;padding:8px 10px}
+  /* skills + path */
+  .skill-row,.path-row{padding-block:24px;gap:6px}
+  .tier,.when{font-size:11px}
+  .tier small{display:inline;margin:0;margin-inline-start:8px;font-size:11px}
+  .skill-row h3,.path-row h3{font-size:21px;margin-bottom:6px}
+  .skill-row p,.path-row p{font-size:15.5px}
+  .skill-stack{font-size:11px;margin-top:12px}
+  .tools-line{padding-block:18px;font-size:11.5px}
+  .cw-label{margin:18px 0 8px}
+  .cw-list li{font-size:14.5px;padding-block:6px}
+  /* closing */
+  .closing{margin-top:64px}
+  .closing-inner{padding-block:56px 30px}
+  .closing h2{font-size:32px}
+  html[lang="ar"] .closing h2{line-height:1.5}
+  .closing-sub{font-size:15.5px;margin-top:16px}
+  .email-row{margin-top:34px;gap:12px}
+  .email-big{font-size:19px}
+  .closing-links{margin-top:30px}
+  .footer-line{margin-top:44px;font-size:10.5px}
+}
+
