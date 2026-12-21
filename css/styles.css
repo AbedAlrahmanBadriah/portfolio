@@ -1225,3 +1225,158 @@ html, body { overflow-x: clip; }
   .ctrl-btn, .lang-btn { padding-inline: 0.55rem; }
   .topbar-actions { gap: 0.3rem; margin-inline-start: auto; }
 }
+
+/* ==========================================================================
+   Now Panel + Closing Contact (approved preview, 2026-12-21)
+   ========================================================================== */
+.now-section { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--border); }
+.now-card {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color var(--fast);
+}
+.now-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 65%);
+}
+.now-card:hover::before { opacity: 1; }
+.now-grid { position: relative; display: grid; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .now-grid { grid-template-columns: minmax(260px, 5fr) 7fr; } }
+.now-lead { padding: clamp(1.6rem, 3.5vw, 2.6rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+@media (min-width: 900px) { .now-lead { border-inline-end: 1px solid var(--border); } }
+.now-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+html[lang="ar"] .now-title { font-family: var(--font-ar); letter-spacing: 0; line-height: 1.2; }
+html[lang="he"] .now-title { font-family: var(--font-he); letter-spacing: 0; line-height: 1.15; }
+.now-intro { margin: 0; color: var(--ink-2); font-size: 0.98rem; max-width: 32ch; }
+.now-date {
+  display: inline-flex; align-items: center; gap: 0.6rem; margin-top: auto;
+  padding: 0.42rem 0.85rem; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--bg-2);
+  font-size: 0.8rem; font-weight: 500; color: var(--ink-2);
+}
+.now-rows { list-style: none; margin: 0; padding: 0; }
+.now-row {
+  display: grid; grid-template-columns: 1fr; gap: 0.3rem;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem) clamp(1.6rem, 3.5vw, 2.6rem);
+  border-top: 1px solid var(--border);
+}
+.now-row:first-child { border-top: none; }
+@media (max-width: 899px) { .now-row:first-child { border-top: 1px solid var(--border); } }
+@media (min-width: 640px) { .now-row { grid-template-columns: 130px 1fr; gap: 1.5rem; align-items: baseline; } }
+.now-label {
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--accent); direction: ltr; text-align: start;
+}
+.now-row.is-win .now-label { color: var(--win); }
+.now-text { margin: 0; font-size: 1rem; color: var(--ink); }
+.win-badge {
+  display: inline-block; margin-inline-start: 0.5rem; padding: 0.1rem 0.55rem;
+  border-radius: 999px; border: 1px solid var(--win-border);
+  background: var(--win-bg); color: var(--win);
+  font-size: 0.72rem; font-weight: 600; vertical-align: middle; white-space: nowrap;
+}
+
+/* Closing contact — full-width Obsidian in both themes */
+.closing {
+  background: #0B0C0E;
+  color: #F4F3EF;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+.closing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
+}
+.closing-inner { position: relative; padding-top: clamp(4rem, 9vw, 7.5rem); }
+.closing .section-kicker { color: #FF5733; }
+.closing-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+html[lang="ar"] .closing-title { font-family: var(--font-ar); letter-spacing: 0; line-height: 1.22; max-width: 15ch; }
+html[lang="he"] .closing-title { font-family: var(--font-he); letter-spacing: 0; line-height: 1.14; max-width: 15ch; }
+.closing-title .dot { color: #FF5733; }
+.closing-sub { margin: 1.4rem 0 0; max-width: 48ch; font-size: clamp(1rem, 1.4vw, 1.12rem); color: #B3B0A8; }
+.closing-email-row {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem;
+}
+.closing-email {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.28rem, 5.4vw, 3.3rem);
+  line-height: 1.15;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-decoration: underline;
+  text-decoration-color: #FF5733;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+  transition: color var(--fast);
+}
+.closing-email:hover { color: #FF5733; }
+.closing .copy-btn {
+  padding: 0.45rem 0.9rem; border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  font-size: 0.8rem; font-weight: 500; color: #B3B0A8;
+  transition: color var(--fast), border-color var(--fast);
+}
+.closing .copy-btn:hover { color: #F4F3EF; background: transparent; }
+.closing .copy-btn.is-copied { border-color: #5FD397; color: #5FD397; background: transparent; }
+.closing-links {
+  margin-top: clamp(2rem, 4.5vw, 3rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem; align-items: center;
+}
+.closing-link {
+  display: inline-flex; align-items: baseline; gap: 0.55rem;
+  padding-block: 0.35rem; font-size: 0.95rem; color: #F4F3EF;
+}
+.closing-link .k { font-size: 0.72rem; color: #7A7872; }
+.closing-link .v { font-family: var(--font-mono); font-size: 0.88rem; direction: ltr; unicode-bidi: isolate; }
+.closing-link:hover .v { color: #FF5733; }
+.closing-footer {
+  position: relative;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-block: 1.8rem 2.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+  font-size: 0.84rem; color: #7A7872;
+}
+.closing .top-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #B3B0A8;
+}
+.closing .top-btn:hover { color: #F4F3EF; border-color: rgba(255, 255, 255, 0.16); }

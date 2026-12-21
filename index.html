@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
   <div class="bg-dots" aria-hidden="true"></div>
@@ -64,6 +64,7 @@
       </a>
 
       <nav class="nav-pills" aria-label="Primary navigation">
+        <a class="nav-link" href="#now" data-i18n="navNow">الآن</a>
         <a class="nav-link is-active" href="#projects" data-i18n="navProjects">المشاريع</a>
         <a class="nav-link" href="#skills" data-i18n="navSkills">التقنيات</a>
         <a class="nav-link" href="#journey" data-i18n="navJourney">المسار</a>
@@ -138,6 +139,41 @@
             <span class="hl-sub" data-i18n="hl3S">تخرّج متوقع 2028 · القدس</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="now" class="now-section">
+      <div class="shell">
+        <article class="now-card reveal" data-spot>
+          <div class="now-grid">
+            <div class="now-lead">
+              <div>
+                <span class="section-kicker">NOW</span>
+                <h2 class="now-title" data-i18n="nowTitle">الآن</h2>
+              </div>
+              <p class="now-intro" data-i18n="nowIntro">ما يشغلني في هذه الفترة.</p>
+              <span class="now-date"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="nowDate">آخر تحديث: كانون الأول 2026</span></span>
+            </div>
+            <ul class="now-rows">
+              <li class="now-row">
+                <span class="now-label">STUDY</span>
+                <p class="now-text" data-i18n="nowStudy">السنة الثانية في علوم الحاسوب في كلية هداسا الأكاديمية (JMC) في القدس.</p>
+              </li>
+              <li class="now-row">
+                <span class="now-label">LEARNING</span>
+                <p class="now-text" data-i18n="nowLearning">أتعلّم الشبكات خطوة بخطوة، باتجاه شهادة CCNA في صيف 2027.</p>
+              </li>
+              <li class="now-row">
+                <span class="now-label">BUILDING</span>
+                <p class="now-text" data-i18n="nowBuilding">أبني «يومي» (Yawmi)، تطبيق ويب شخصي لتنظيم يومي وجدولي ودراستي.</p>
+              </li>
+              <li class="now-row is-win">
+                <span class="now-label">RECENTLY</span>
+                <p class="now-text"><span data-i18n="nowRecently">فزت مع فريقي بهاكاثون Jerusalem Innovates 2026 بمشروع «حكاية سوق».</span><span class="win-badge" data-i18n="winBadge">فريق فائز</span></p>
+              </li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -239,62 +275,38 @@
       </div>
     </section>
 
-    <section id="contact" class="section">
-      <div class="shell">
-        <div class="contact-band reveal">
-          <div>
-            <span class="section-kicker">04 / CONTACT</span>
-            <h2 class="cta-headline" data-i18n="ctaBandTitle">منفتح على التعلّم والتعاون.</h2>
-            <p class="cta-sub" data-i18n="ctaBandSub">
-              أبحث عن فرص تدريب عملي أو وظائف للمبتدئين أو مشاريع جماعية أستطيع المساهمة فيها والتطوّر من خلالها.
-            </p>
-
-            <div class="contact-tiles">
-              <div class="c-tile">
-                <div>
-                  <span class="c-tile-k" data-i18n="labelEmail">البريد الإلكتروني</span>
-                  <a class="c-tile-v ltr-iso" href="mailto:abedbadriah2002@gmail.com">abedbadriah2002@gmail.com</a>
-                </div>
-                <button class="copy-btn" type="button" data-copy="abedbadriah2002@gmail.com" data-i18n="copy">نسخ</button>
-              </div>
-
-              <div class="c-tile">
-                <div>
-                  <span class="c-tile-k" data-i18n="labelPhone">الهاتف</span>
-                  <a class="c-tile-v" href="tel:0533056745"><bdo dir="ltr">053-3056745</bdo></a>
-                </div>
-                <button class="copy-btn" type="button" data-copy="053-3056745" data-i18n="copy">نسخ</button>
-              </div>
-
-              <div class="c-tile">
-                <div>
-                  <span class="c-tile-k" data-i18n="labelGithub">GitHub</span>
-                  <a class="c-tile-v ltr-iso" href="https://github.com/AbedAlrahmanBadriah" target="_blank" rel="noopener noreferrer">github.com/AbedAlrahmanBadriah</a>
-                </div>
-                <a class="p-link" href="https://github.com/AbedAlrahmanBadriah" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile">
-                  <span class="ext-arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <div class="c-tile">
-                <div>
-                  <span class="c-tile-k" data-i18n="labelCv">السيرة الذاتية (PDF)</span>
-                  <a class="c-tile-v ltr-iso" href="assets/Abed_Alrahman_Badriah_Resume.pdf" download>Abed_Alrahman_Badriah_Resume.pdf</a>
-                </div>
-                <a class="p-link" href="assets/Abed_Alrahman_Badriah_Resume.pdf" download aria-label="Download CV">
-                  <span aria-hidden="true">↓</span>
-                </a>
-              </div>
-            </div>
-          </div>
+    <section id="contact" class="closing">
+      <div class="shell closing-inner">
+        <div class="reveal">
+          <span class="section-kicker">04 / CONTACT</span>
+          <h2 class="closing-title"><span data-i18n="closingTitle">منفتح على التعلّم والتعاون</span><span class="dot">.</span></h2>
+          <p class="closing-sub" data-i18n="ctaBandSub">
+            أبحث عن فرص تدريب عملي أو وظائف للمبتدئين أو مشاريع جماعية أستطيع المساهمة فيها والتطوّر من خلالها.
+          </p>
         </div>
+
+        <div class="closing-email-row reveal">
+          <a class="closing-email" href="mailto:abedbadriah2002@gmail.com">abedbadriah2002@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy="abedbadriah2002@gmail.com" data-i18n="copy">نسخ</button>
+        </div>
+
+        <div class="closing-links reveal">
+          <a class="closing-link" href="https://github.com/AbedAlrahmanBadriah" target="_blank" rel="noopener noreferrer">
+            <span class="k">GitHub</span><span class="v">github.com/AbedAlrahmanBadriah ↗</span>
+          </a>
+          <a class="closing-link" href="assets/Abed_Alrahman_Badriah_Resume.pdf" download>
+            <span class="k" data-i18n="closingCvLabel">السيرة الذاتية</span><span class="v">CV (PDF) ↓</span>
+          </a>
+        </div>
+
+        <footer class="closing-footer">
+          <span data-i18n="footerLeft">عبد الرحمن بدرية · القدس</span>
+          <button id="top-btn" class="top-btn" type="button" data-i18n="backTop">إلى الأعلى ↑</button>
+        </footer>
       </div>
     </section>
   </main>
 
-  <footer class="shell site-footer">
-    <span data-i18n="footerLeft">عبد الرحمن بدرية · القدس</span>
-    <button id="top-btn" class="top-btn" type="button" data-i18n="backTop">إلى الأعلى ↑</button>
-  </footer>
 
   <div id="palette-backdrop" class="palette-backdrop" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
     <div class="palette-dialog">
@@ -309,7 +321,7 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

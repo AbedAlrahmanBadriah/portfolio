@@ -662,7 +662,7 @@
 
   function initNavSpy() {
     if (!('IntersectionObserver' in window)) return;
-    var secs = ['projects', 'skills', 'journey', 'contact'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var secs = ['now', 'projects', 'skills', 'journey', 'contact'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
@@ -678,6 +678,7 @@
   function getActions() {
     var l = state.lang;
     return [
+      { label: t('navNow'), tag: 'NOW', run: function () { jump('#now'); } },
       { label: t('navProjects'), tag: '01', run: function () { jump('#projects'); } },
       { label: t('navSkills'), tag: '02', run: function () { jump('#skills'); } },
       { label: t('navJourney'), tag: '03', run: function () { jump('#journey'); } },
