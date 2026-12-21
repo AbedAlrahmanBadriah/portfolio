@@ -1,117 +1,73 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 — Abed Alrahman Badriah</title>
-<meta name="robots" content="noindex">
-<link rel="icon" type="image/svg+xml" href="/portfolio/assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Heebo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>
-(function () {
-  try {
-    var theme = localStorage.getItem('abed_portfolio_theme');
-    if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
-    var lang = localStorage.getItem('abed_portfolio_lang');
-    if (lang === 'ar' || lang === 'en' || lang === 'he') {
-      document.documentElement.setAttribute('lang', lang);
-      document.documentElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
-    }
-  } catch (e) {}
-})();
-</script>
-<style>
-  :root {
-    --bg: #0B0C0E; --ink: #F4F3EF; --ink-2: #A8ABB2; --accent: #FF5733;
-    --border: rgba(244,243,239,0.12); --dot: rgba(244,243,239,0.07);
-  }
-  html[data-theme="light"] {
-    --bg: #F7F5F0; --ink: #111214; --ink-2: #55585E; --accent: #C93B1D;
-    --border: rgba(17,18,20,0.14); --dot: rgba(17,18,20,0.08);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    min-height: 100svh; display: flex; flex-direction: column;
-    background: var(--bg); color: var(--ink);
-    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-    background-size: 26px 26px;
-    font-family: 'Inter', system-ui, sans-serif;
-    padding: 28px clamp(20px, 6vw, 72px);
-  }
-  html[lang="ar"] body { font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif; line-height: 1.8; }
-  html[lang="he"] body { font-family: 'Heebo', 'Inter', sans-serif; line-height: 1.7; }
-  header { display: flex; align-items: center; justify-content: space-between; }
-  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .monogram {
-    width: 38px; height: 38px; border: 1.5px solid var(--ink); border-radius: 10px;
-    display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em;
-    font-family: 'Inter', sans-serif; direction: ltr;
-  }
-  .monogram b { color: var(--accent); }
-  .logo-name { font-weight: 600; font-size: 0.95rem; }
-  .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--ink-2); direction: ltr; }
-  main { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 760px; }
-  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.18em; color: var(--accent); direction: ltr; text-align: start; }
-  .code {
-    font-family: 'Inter', sans-serif; direction: ltr; text-align: start;
-    font-size: clamp(6rem, 22vw, 13rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em;
-  }
-  .code .zero { color: var(--accent); }
-  h1 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: 700; line-height: 1.35; margin-top: 10px; }
-  p { color: var(--ink-2); font-size: 1.02rem; margin-top: 12px; max-width: 52ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
-    background: var(--accent); color: #fff; border: 1px solid var(--accent);
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-  .btn:hover { opacity: 0.88; }
-  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--border); }
-  .btn-ghost:hover { border-color: var(--ink-2); opacity: 1; }
-  footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--border); }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F1E7">
+  <title>404 — Abed Alrahman Badriah</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Frank+Ruhl+Libre:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#F6F1E7;--ink:#22201B;--ink-2:#55503F;--accent:#0E5A54;--stamp:#A63D2A;
+      --line:rgba(34,32,27,.16);--dot:rgba(34,32,27,.07);
+      --serif:'Amiri',serif;--sans:'IBM Plex Sans Arabic',sans-serif;--mono:'JetBrains Mono',monospace}
+    html[lang="en"]{--serif:'Fraunces',serif;--sans:'Inter',sans-serif}
+    html[lang="he"]{--serif:'Frank Ruhl Libre',serif;--sans:'IBM Plex Sans Hebrew',sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100svh;display:grid;place-items:center;padding:28px;color:var(--ink);
+      background-color:var(--paper);
+      background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px;
+      font-family:var(--sans);line-height:1.75}
+    .box{max-width:560px;width:100%;border-inline-start:2px dashed var(--line);padding-inline-start:28px}
+    .hop{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:18px}
+    h1{font-family:var(--serif);font-size:clamp(64px,14vw,110px);line-height:1.1;font-weight:700}
+    h1 .stop{color:var(--stamp)}
+    p{color:var(--ink-2);margin:14px 0 26px;font-size:17px}
+    a.pill{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:10px 22px;
+      color:var(--ink);text-decoration:none;font-weight:600}
+    a.pill:hover{background:var(--accent);border-color:var(--accent);color:#F6F1E7}
+    .langs{margin-top:26px;display:flex;gap:8px}
+    .langs button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+      font-family:inherit;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer}
+    .langs button[aria-pressed="true"]{background:var(--accent);color:#F6F1E7;border-color:var(--accent)}
+  </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="/portfolio/">
-    <span class="monogram">A<b>B</b></span>
-    <span class="logo-name" id="logo-name">عبد الرحمن بدرية</span>
-  </a>
-  <span class="mono">HTTP 404 · NOT FOUND</span>
-</header>
-<main>
-  <div class="kicker">// ERROR — PAGE NOT FOUND</div>
-  <div class="code" aria-hidden="true">4<span class="zero">0</span>4</div>
-  <h1 id="title">هذه الصفحة غير موجودة.</h1>
-  <p id="desc">يبدو أن الرابط الذي فتحته غير صحيح أو أن الصفحة نُقلت. يمكنك العودة إلى الصفحة الرئيسية أو تصفّح المشاريع.</p>
-  <div class="actions">
-    <a class="btn" href="/portfolio/" id="btn-home">العودة إلى الرئيسية</a>
-    <a class="btn btn-ghost" href="/portfolio/#projects" id="btn-projects">تصفّح المشاريع</a>
-  </div>
-</main>
-<footer>
-  <span class="mono">ABED ALRAHMAN BADRIAH</span>
-  <span class="mono">JERUSALEM · CS STUDENT</span>
-</footer>
-<script>
-(function () {
-  var strings = {
-    ar: { name: 'عبد الرحمن بدرية', title: 'هذه الصفحة غير موجودة.', desc: 'يبدو أن الرابط الذي فتحته غير صحيح أو أن الصفحة نُقلت. يمكنك العودة إلى الصفحة الرئيسية أو تصفّح المشاريع.', home: 'العودة إلى الرئيسية', projects: 'تصفّح المشاريع' },
-    en: { name: 'Abed Alrahman Badriah', title: 'This page does not exist.', desc: 'The link you opened seems to be wrong, or the page has moved. Head back to the home page or browse the projects.', home: 'Back to home', projects: 'Browse projects' },
-    he: { name: 'עבד אלרחמן בדריה', title: 'הדף הזה לא קיים.', desc: 'נראה שהקישור שפתחתם שגוי או שהדף הועבר. אפשר לחזור לדף הבית או לעיין בפרויקטים.', home: 'חזרה לדף הבית', projects: 'עיון בפרויקטים' }
-  };
-  var lang = document.documentElement.getAttribute('lang') || 'ar';
-  var s = strings[lang] || strings.ar;
-  document.getElementById('logo-name').textContent = s.name;
-  document.getElementById('title').textContent = s.title;
-  document.getElementById('desc').textContent = s.desc;
-  document.getElementById('btn-home').textContent = s.home;
-  document.getElementById('btn-projects').textContent = s.projects;
-})();
-</script>
+  <main class="box">
+    <p class="hop">HOP 404 · NO ROUTE TO HOST</p>
+    <h1>404<span class="stop">.</span></h1>
+    <p id="msg"></p>
+    <a class="pill" href="/" id="home"></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="ar" aria-pressed="true">عربي</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+      <button data-lang="he" aria-pressed="false">עברית</button>
+    </div>
+  </main>
+  <script>
+    var T = {
+      ar:{dir:'rtl', msg:'هذه الحزمة لم تصل — الصفحة التي تبحث عنها غير موجودة.', home:'العودة إلى البداية'},
+      en:{dir:'ltr', msg:'This packet never arrived — the page you are looking for does not exist.', home:'Back to the origin'},
+      he:{dir:'rtl', msg:'החבילה הזו לא הגיעה — הדף שחיפשת לא קיים.', home:'חזרה להתחלה'}
+    };
+    function apply(code){
+      document.documentElement.lang = code;
+      document.documentElement.dir = T[code].dir;
+      document.getElementById('msg').textContent = T[code].msg;
+      document.getElementById('home').textContent = T[code].home;
+      document.querySelectorAll('.langs button').forEach(function(b){
+        b.setAttribute('aria-pressed', b.getAttribute('data-lang') === code ? 'true' : 'false');
+      });
+      try{ localStorage.setItem('abed_portfolio_lang', code); }catch(e){}
+    }
+    document.querySelectorAll('.langs button').forEach(function(b){
+      b.addEventListener('click', function(){ apply(b.getAttribute('data-lang')); });
+    });
+    var saved = null;
+    try{ saved = localStorage.getItem('abed_portfolio_lang'); }catch(e){}
+    apply(T[saved] ? saved : 'ar');
+  </script>
 </body>
 </html>
